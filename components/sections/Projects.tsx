@@ -57,14 +57,14 @@ export function Projects() {
 
         <nav
           aria-label="Project quick navigation"
-          className="mt-10 flex flex-wrap gap-2"
+          className="no-scrollbar mt-8 flex flex-nowrap gap-2 overflow-x-auto pb-1 md:mt-10 md:flex-wrap md:overflow-visible"
         >
           {projects.map((p) => (
             <a
               key={p.id}
               href={`#project-${p.id}`}
               data-cursor="hover"
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-panel/60 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-text-mute backdrop-blur transition-colors duration-300 hover:border-accent hover:text-accent"
+              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-border bg-panel/60 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-text-mute backdrop-blur transition-colors duration-300 hover:border-accent hover:text-accent"
             >
               <span className="text-accent">{p.index}</span>
               <span>{p.title}</span>
@@ -72,7 +72,7 @@ export function Projects() {
           ))}
         </nav>
 
-        <div className="project-list mt-12 flex flex-col gap-8">
+        <div className="project-list mt-8 flex flex-col gap-6 md:mt-12 md:gap-8">
           {projects.map((p, i) => (
             <ProjectCard key={p.id} project={p} index={i} />
           ))}
@@ -128,12 +128,12 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           reduce={Boolean(reduce)}
         />
 
-        <div className="relative flex flex-col justify-between gap-5 p-6 sm:p-8 lg:p-10 [direction:ltr]">
+        <div className="relative flex flex-col justify-between gap-4 p-5 sm:p-8 lg:p-10 [direction:ltr]">
           <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.26em] text-text-mute">
             <span>/ Project · {project.index}</span>
             <span
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[9px]",
+                "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[9px]",
                 statusPillClass,
               )}
             >
@@ -149,19 +149,19 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             </span>
           </div>
 
-          <div className="flex flex-col gap-3">
-            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
+          <div className="flex flex-col gap-2">
+            <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
               {project.subtitle}
             </div>
-            <h3 className="font-display text-[clamp(1.9rem,3.6vw,3.25rem)] leading-[0.96] tracking-tight">
+            <h3 className="font-display text-[clamp(1.75rem,3.6vw,3.15rem)] leading-[0.96] tracking-tight">
               {project.title}
             </h3>
-            <p className="text-sm leading-relaxed text-text-mute md:text-base">
+            <p className="text-sm leading-relaxed text-text-mute">
               {project.summary}
             </p>
           </div>
 
-          <div className="rounded-xl border border-border/80 bg-bg/45 px-3.5 py-2.5">
+          <div className="hidden rounded-xl border border-border/80 bg-bg/45 px-3.5 py-2.5 md:block">
             <div className="mb-1.5 font-mono text-[9px] uppercase tracking-[0.25em] text-text-dim">
               / Architecture Flow
             </div>
@@ -183,12 +183,12 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap gap-1.5">
               {project.stack.map((s) => (
                 <span
                   key={s}
-                  className="rounded-full border border-border bg-bg/40 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-text-mute"
+                  className="rounded-full border border-border bg-bg/40 px-2.5 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.14em] text-text-mute"
                 >
                   {s}
                 </span>
@@ -229,6 +229,27 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                 className="overflow-hidden"
               >
+                <div className="mb-3 rounded-xl border border-border/80 bg-bg/45 px-3 py-2.5 md:hidden">
+                  <div className="mb-1.5 font-mono text-[9px] uppercase tracking-[0.22em] text-text-dim">
+                    / Architecture Flow
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1 font-mono text-[9.5px] text-text">
+                    {project.flow.map((step, idx) => (
+                      <span key={step} className="inline-flex items-center gap-1">
+                        {idx > 0 && (
+                          <ArrowRight
+                            size={9}
+                            className="shrink-0 text-accent"
+                            aria-hidden
+                          />
+                        )}
+                        <span className="rounded bg-panel-2/80 px-1.5 py-0.5 text-text-mute">
+                          {step}
+                        </span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
                 <div className="grid grid-cols-1 gap-3 border-t border-border/70 pt-4 sm:grid-cols-2">
                   <DetailTile
                     label="Objective & Problem"
@@ -307,7 +328,7 @@ function ProjectVisual({
   return (
     <div
       className={cn(
-        "relative flex min-h-[340px] w-full min-w-0 flex-col justify-center overflow-hidden border-b border-border bg-bg md:min-h-[460px] [direction:ltr]",
+        "relative flex min-h-[280px] w-full min-w-0 flex-col justify-center overflow-hidden border-b border-border bg-bg md:min-h-[440px] [direction:ltr]",
         reverse ? "md:border-b-0 md:border-l" : "md:border-b-0 md:border-r",
       )}
     >
@@ -321,14 +342,14 @@ function ProjectVisual({
         <div className="absolute -right-1/4 top-1/2 h-[120%] w-[120%] -translate-y-1/2 bg-radial-glow opacity-70" />
       </motion.div>
 
-      <div className="absolute left-4 right-4 top-4 z-10 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.28em] text-text-mute sm:left-6 sm:right-6 sm:top-5">
+      <div className="absolute left-4 right-4 top-3.5 z-10 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.26em] text-text-mute sm:left-6 sm:right-6 sm:top-5">
         <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent text-on-accent">
           {project.index}
         </span>
         <span className="truncate">/ {project.tagline}</span>
       </div>
 
-      <div className="relative z-10 flex w-full flex-1 flex-col justify-center px-4 pb-6 pt-16 sm:px-7 sm:pb-7">
+      <div className="relative z-10 flex w-full flex-1 flex-col justify-center px-4 pb-5 pt-14 sm:px-7 sm:pb-7 sm:pt-16">
         {project.id === "rag" && <RagVisual reduce={reduce} />}
         {project.id === "governance" && <LlmOpsVisual reduce={reduce} />}
         {project.id === "sdk" && <DevelopmentVisual reduce={reduce} />}
@@ -347,7 +368,7 @@ function StreamDivider({
   reduce: boolean;
 }) {
   return (
-    <div className="flex items-center gap-2.5">
+    <div className="flex items-center gap-2">
       <span className="relative h-px flex-1 overflow-hidden bg-accent/35">
         {!reduce && (
           <motion.span
@@ -358,15 +379,15 @@ function StreamDivider({
           />
         )}
       </span>
-      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-accent/40 bg-bg/95 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-accent">
+      <span className="inline-flex max-w-[88%] items-center gap-1.5 rounded-full border border-accent/40 bg-bg/95 px-2.5 py-1 font-mono text-[8.5px] uppercase tracking-[0.15em] text-accent sm:px-3 sm:text-[9px] sm:tracking-[0.18em]">
         {!reduce && (
           <motion.span
             animate={{ opacity: [0.35, 1, 0.35] }}
             transition={{ duration: 1.6, repeat: Infinity }}
-            className="h-1.5 w-1.5 rounded-full bg-accent"
+            className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
           />
         )}
-        <span>{label}</span>
+        <span className="truncate">{label}</span>
       </span>
       <span className="relative h-px flex-1 overflow-hidden bg-accent/35">
         {!reduce && (
@@ -623,7 +644,7 @@ function DevelopmentVisual({ reduce }: { reduce: boolean }) {
           </span>
           <span className="text-accent">Cursor · Claude Code</span>
         </div>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
           {prep.map((label, i) => (
             <motion.div
               key={label}
@@ -631,10 +652,10 @@ function DevelopmentVisual({ reduce }: { reduce: boolean }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ delay: i * 0.08 }}
-              className="flex items-center justify-between rounded-xl border border-border bg-panel/80 px-3 py-2 sm:block"
+              className="rounded-xl border border-border bg-panel/80 px-2 py-2 sm:px-3"
             >
               <span className="font-mono text-[8.5px] text-accent">0{i + 1}</span>
-              <div className="font-mono text-[10px] text-text sm:mt-0.5">
+              <div className="mt-0.5 font-mono text-[9.5px] leading-tight text-text sm:text-[10px]">
                 {label}
               </div>
             </motion.div>
@@ -643,7 +664,7 @@ function DevelopmentVisual({ reduce }: { reduce: boolean }) {
       </div>
 
       {/* Center Focal Card: Generation & Playwright Validation */}
-      <div className="relative overflow-hidden rounded-2xl border border-accent/45 bg-panel/85 p-4 shadow-[0_0_28px_rgba(var(--accent-rgb),0.14)]">
+      <div className="relative overflow-hidden rounded-2xl border border-accent/45 bg-panel/85 p-3.5 shadow-[0_0_28px_rgba(var(--accent-rgb),0.14)] sm:p-4">
         <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[9.5px] uppercase tracking-[0.2em] text-accent">
           <span className="flex items-center gap-1.5">
             <ListChecks size={12} />
@@ -651,7 +672,7 @@ function DevelopmentVisual({ reduce }: { reduce: boolean }) {
           </span>
           <span className="text-text-dim">Automated SDLC</span>
         </div>
-        <div className="mt-2 font-display text-2xl leading-none tracking-tight text-text">
+        <div className="mt-1.5 font-display text-xl leading-none tracking-tight text-text sm:mt-2 sm:text-2xl">
           Generate → Playwright Test
         </div>
         <div className="mt-1 text-xs text-text-mute">
@@ -668,22 +689,22 @@ function DevelopmentVisual({ reduce }: { reduce: boolean }) {
       </div>
 
       {/* Bottom Tier: Feedback Loop vs Controlled Git */}
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-        <div className="flex items-center gap-2.5 rounded-xl border border-accent/35 bg-accent/10 px-3.5 py-2.5">
+      <div className="grid grid-cols-2 gap-2">
+        <div className="flex items-center gap-2 rounded-xl border border-accent/35 bg-accent/10 px-2.5 py-2 sm:px-3.5 sm:py-2.5">
           <RefreshCw
-            size={14}
+            size={13}
             className={cn("shrink-0 text-accent", !reduce && "animate-spin")}
             style={{ animationDuration: "6s" }}
           />
-          <div className="font-mono text-[10px] text-text">
+          <div className="font-mono text-[9.5px] leading-tight text-text sm:text-[10px]">
             Failure Feedback → Refine
           </div>
         </div>
-        <div className="flex items-center justify-between gap-2.5 rounded-xl border border-border bg-panel/80 px-3.5 py-2.5">
-          <div className="font-mono text-[10px] text-text">
-            Controlled Git Operations
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-border bg-panel/80 px-2.5 py-2 sm:px-3.5 sm:py-2.5">
+          <div className="font-mono text-[9.5px] leading-tight text-text sm:text-[10px]">
+            Controlled Git Ops
           </div>
-          <GitBranch size={15} className="shrink-0 text-accent" />
+          <GitBranch size={14} className="shrink-0 text-accent" />
         </div>
       </div>
     </div>
@@ -728,7 +749,7 @@ function AgentVisual({ reduce }: { reduce: boolean }) {
 
       {/* Bottom Connected Enterprise Apps */}
       <div>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
           {services.map((label, i) => (
             <motion.div
               key={label}
@@ -736,7 +757,7 @@ function AgentVisual({ reduce }: { reduce: boolean }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ delay: i * 0.08 }}
-              className="flex items-center justify-center gap-2 rounded-xl border border-border bg-panel/80 px-3 py-2.5 font-mono text-[10px] text-text"
+              className="flex items-center justify-center gap-1.5 rounded-xl border border-border bg-panel/80 px-2 py-2 text-center font-mono text-[9px] text-text sm:px-3 sm:py-2.5 sm:text-[10px]"
             >
               {!reduce && (
                 <motion.span
@@ -749,11 +770,11 @@ function AgentVisual({ reduce }: { reduce: boolean }) {
                   className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
                 />
               )}
-              <span>{label}</span>
+              <span className="truncate">{label}</span>
             </motion.div>
           ))}
         </div>
-        <div className="mt-2.5 flex items-center justify-between font-mono text-[9.5px] text-text-mute">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[9px] text-text-mute sm:text-[9.5px]">
           <span>Controlled Action Execution → Contextual Response</span>
           <span className="text-accent">RBAC Validated</span>
         </div>

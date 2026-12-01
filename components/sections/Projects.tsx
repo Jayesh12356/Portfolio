@@ -208,7 +208,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 <span>{expanded ? "Read Less" : "Read More"}</span>
                 <span
                   className={cn(
-                    "grid h-7 w-7 place-items-center rounded-full bg-accent text-bg transition-transform duration-300",
+                    "grid h-7 w-7 place-items-center rounded-full bg-accent text-on-accent transition-transform duration-300",
                     expanded ? "rotate-90" : "group-hover/btn:rotate-45",
                   )}
                 >
@@ -327,7 +327,7 @@ function ProjectVisual({
       </motion.div>
 
       <div className="absolute left-4 right-4 top-4 z-10 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.3em] text-text-mute">
-        <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent text-bg">
+        <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent text-on-accent">
           {project.index}
         </span>
         <span className="truncate">/ {project.tagline}</span>

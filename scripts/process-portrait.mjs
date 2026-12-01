@@ -1,24 +1,12 @@
 /**
- * Portrait pipeline → public/me.jpg
+ * Portrait pipeline → generates studio-graded 4:5 portraits from `linkdin dp.png`.
  *
- * Source: linkdin dp.png (or fallback aliases)
- * Output: 1200x1500 JPEG, quality 96, 4:4:4 chroma, mozjpeg-encoded.
+ * Default run (`npm run build:portrait`):
+ *   - Regenerates `public/me.jpg` (original crimson studio tone)
+ *   - Preserves an existing custom `public/me-cyan.jpg` unless `--rebuild-cyan` is passed
  *
- * Design notes
- * ------------
- * The Hero panel (components/sections/Hero.tsx) ALREADY layers two CSS
- * gradients + an inset vignette on top of this image, so the JPEG itself
- * does NOT need to be aggressively darkened or desaturated. Earlier passes
- * applied modulate({ brightness: 0.88, saturation: 0.82 }) plus a heavy
- * radial overlay, which double-dimmed the portrait.
- *
- * Current tuning keeps the original look essentially intact:
- *  - tonal modulation kept very close to 1.0 (subtle, brand-leaning)
- *  - linear() pulls highlights gently, no shadow crush
- *  - the SVG overlay is now lighter, so most of the mood comes from CSS
- *  - resolution bumped to 1200x1500 (better on 2x/3x displays)
- *  - jpeg(quality 96, chromaSubsampling 4:4:4, mozjpeg) preserves edges
- *  - a final tiny sharpen recovers downsample softness
+ * Generate a portrait for any future theme color:
+ *   node scripts/process-portrait.mjs --out public/me-violet.jpg --hex #8b5cf6
  */
 
 import sharp from "sharp";
@@ -37,7 +25,6 @@ if (!SRC) {
   process.exit(1);
 }
 
-const OUT = "public/me.jpg";
 const W = 1200;
 const H = 1500;
 
@@ -62,7 +49,104 @@ const overlay = Buffer.from(
    </svg>`,
 );
 
-await sharp(SRC)
+function parseHex(hex) {
+  const clean = hex.replace("#", "").trim();
+  if (!/^[0-9a-fA-F]{6}$/.test(clean)) {
+    throw new Error(`Invalid hex color: ${hex}`);
+  }
+  return [
+    parseInt(clean.slice(0, 2), 16) / 255,
+    parseInt(clean.slice(2, 4), 16) / 255,
+    parseInt(clean.slice(4, 6), 16) / 255,
+  ];
+}
+
+function smoothstep(edge0, edge1, x) {
+  const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+  return t * t * (3 - 2 * t);
+}
+
+function ellipseMask(nx, ny, cx, cy, rx, ry, feather = 0.25) {
+  const dx = (nx - cx) / rx;
+  const dy = (ny - cy) / ry;
+  const d = Math.sqrt(dx * dx + dy * dy);
+  return 1 - smoothstep(1 - feather, 1 + feather, d);
+}
+
+function skinProtection(nx, ny, r, g, b) {
+  const faceZone = ellipseMask(nx, ny, 0.405, 0.195, 0.118, 0.12, 0.3);
+  const chestZone = ellipseMask(nx, ny, 0.418, 0.365, 0.08, 0.13, 0.35);
+  const wristZone = ellipseMask(nx, ny, 0.685, 0.805, 0.05, 0.05, 0.4);
+  const beltZone = ellipseMask(nx, ny, 0.445, 0.74, 0.055, 0.035, 0.4);
+
+  const region = Math.max(faceZone, chestZone, wristZone, beltZone);
+  if (region <= 0.001) return 0;
+
+  const isSkinTone =
+    smoothstep(22, 42, r - g) *
+    smoothstep(12, 26, g - b) *
+    smoothstep(65, 115, r);
+  const innerCore = ellipseMask(nx, ny, 0.405, 0.21, 0.082, 0.085, 0.28);
+  return Math.max(innerCore, region * isSkinTone);
+}
+
+/**
+ * Re-grades background neon light strips and suit rim highlights toward any target hex color
+ * while protecting natural skin tones.
+ */
+function gradeAccentColor(rgbBuffer, width, height, targetHex) {
+  const [tr, tg, tb] = parseHex(targetHex);
+  const out = Buffer.from(rgbBuffer);
+
+  for (let y = 0; y < height; y++) {
+    const ny = y / height;
+    for (let x = 0; x < width; x++) {
+      const nx = x / width;
+      const idx = (y * width + x) * 3;
+      const r = out[idx];
+      const g = out[idx + 1];
+      const b = out[idx + 2];
+
+      const protect = skinProtection(nx, ny, r, g, b);
+      const allow = 1 - protect;
+      if (allow <= 0.001) continue;
+
+      const avgGB = (g + b) * 0.5;
+      const redExcess = Math.max(0, r - avgGB);
+      const isRightNeonZone = smoothstep(0.54, 0.76, nx);
+      const chromaBoost =
+        smoothstep(8, 52, redExcess) * (0.45 + 0.55 * isRightNeonZone);
+      const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+
+      // Subtle cool/neutral studio balance + target accent tint on neon glow
+      const baseNeutral = avgGB * 0.94 + lum * 4;
+      const neutralR = baseNeutral * (0.92 + 0.08 * tr);
+      const neutralG = baseNeutral * (0.94 + 0.06 * tg);
+      const neutralB = baseNeutral * (0.94 + 0.06 * tb);
+
+      const accentGain = redExcess * 1.45;
+      const targetR = Math.min(255, avgGB * (0.45 + 0.55 * tr) + accentGain * tr);
+      const targetG = Math.min(255, avgGB * (0.45 + 0.55 * tg) + accentGain * tg);
+      const targetB = Math.min(255, avgGB * (0.45 + 0.55 * tb) + accentGain * tb);
+
+      const mixR = neutralR * (1 - chromaBoost) + targetR * chromaBoost;
+      const mixG = neutralG * (1 - chromaBoost) + targetG * chromaBoost;
+      const mixB = neutralB * (1 - chromaBoost) + targetB * chromaBoost;
+
+      out[idx] = Math.round(r + (mixR - r) * allow);
+      out[idx + 1] = Math.round(g + (mixG - g) * allow);
+      out[idx + 2] = Math.round(b + (mixB - b) * allow);
+    }
+  }
+  return out;
+}
+
+const args = process.argv.slice(2);
+const outIndex = args.indexOf("--out");
+const hexIndex = args.indexOf("--hex");
+const rebuildCyan = args.includes("--rebuild-cyan");
+
+const base = sharp(SRC)
   .resize(W, H, {
     fit: "cover",
     position: "top",
@@ -71,14 +155,42 @@ await sharp(SRC)
   })
   .modulate({ brightness: 1.0, saturation: 0.96 })
   .linear(1.03, -2)
-  .sharpen({ sigma: 0.6, m1: 0.5, m2: 1.6 })
-  .composite([{ input: overlay, blend: "over" }])
-  .jpeg({
-    quality: 96,
-    mozjpeg: true,
-    chromaSubsampling: "4:4:4",
-    progressive: true,
-  })
-  .toFile(OUT);
+  .sharpen({ sigma: 0.6, m1: 0.5, m2: 1.6 });
 
-console.log(`Wrote ${OUT} from "${SRC}" (${W}x${H})`);
+if (outIndex !== -1 && hexIndex !== -1) {
+  const outPath = args[outIndex + 1];
+  const hex = args[hexIndex + 1];
+  const { data: rawRgb } = await base
+    .clone()
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+
+  const graded = gradeAccentColor(rawRgb, W, H, hex);
+  await sharp(graded, { raw: { width: W, height: H, channels: 3 } })
+    .composite([{ input: overlay, blend: "over" }])
+    .jpeg({ quality: 96, mozjpeg: true, chromaSubsampling: "4:4:4", progressive: true })
+    .toFile(outPath);
+  console.log(`Wrote ${outPath} graded to ${hex} from "${SRC}" (${W}x${H})`);
+} else {
+  await base
+    .clone()
+    .composite([{ input: overlay, blend: "over" }])
+    .jpeg({ quality: 96, mozjpeg: true, chromaSubsampling: "4:4:4", progressive: true })
+    .toFile("public/me.jpg");
+  console.log(`Wrote public/me.jpg from "${SRC}" (${W}x${H})`);
+
+  if (rebuildCyan || !existsSync("public/me-cyan.jpg")) {
+    const { data: rawRgb } = await base
+      .clone()
+      .removeAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    const cyanRgb = gradeAccentColor(rawRgb, W, H, "#00d9ff");
+    await sharp(cyanRgb, { raw: { width: W, height: H, channels: 3 } })
+      .composite([{ input: overlay, blend: "over" }])
+      .jpeg({ quality: 96, mozjpeg: true, chromaSubsampling: "4:4:4", progressive: true })
+      .toFile("public/me-cyan.jpg");
+    console.log(`Wrote public/me-cyan.jpg from "${SRC}" (${W}x${H})`);
+  }
+}

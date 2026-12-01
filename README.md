@@ -109,17 +109,13 @@ The preview and download use `public/Jayesh-Koli-CV.pdf`. After replacing
 `Jayesh_Koli_GenAI_Engineer.pdf` at the repository root, run `npm run build:cv`
 to copy it to that public path. The sync preserves the original PDF bytes.
 
-### 3. Tweak the look
+### 3. Tweak or switch the color theme
 
-Theme tokens live in [`app/globals.css`](app/globals.css) under `@theme inline`:
+All theme palettes live in [`lib/theme.ts`](lib/theme.ts) (`THEMES`) and power [`app/globals.css`](app/globals.css), [`app/layout.tsx`](app/layout.tsx), [`app/icon.tsx`](app/icon.tsx), the 3D shader blob, glows, and email templates:
 
-- `--color-bg`, `--color-panel*`, `--color-border` — surfaces
-- `--color-text`, `--color-text-mute`, `--color-text-dim` — type
-- `--color-accent`, `--color-accent-soft`, `--color-accent-deep` — crimson
-- `--font-display`, `--font-sans`, `--font-mono` — typography
-
-Change `--color-accent` once and the whole site re-tints (button glow, blob
-shader, marquee dots, ring borders, scroll progress).
+- Built-in themes: `electric-cyan` (active default, paired with `public/me-cyan.jpg`) and `electric-crimson` (paired with `public/me.jpg`)
+- Switch at deploy/build time via `NEXT_PUBLIC_PORTFOLIO_THEME` (e.g. in Vercel Environment Variables) or by changing `DEFAULT_THEME_ID` in [`lib/theme.ts`](lib/theme.ts)
+- Add future themes by appending a new palette entry to `THEMES` and `ThemeId` in [`lib/theme.ts`](lib/theme.ts), and optionally generating a matching portrait with `node scripts/process-portrait.mjs --out public/me-<theme>.jpg --hex <#accent>`
 
 ## Effects palette (what triggers what)
 

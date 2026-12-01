@@ -51,7 +51,7 @@ export const GlowButton = forwardRef<HTMLAnchorElement, Props>(function GlowButt
 
   const variants: Record<Variant, string> = {
     primary:
-      "bg-accent text-bg hover:bg-accent-soft shadow-[var(--accent-glow)] hover:shadow-[var(--accent-glow-strong)]",
+      "bg-accent text-on-accent hover:bg-accent-soft shadow-[var(--accent-glow)] hover:shadow-[var(--accent-glow-strong)]",
     outline:
       "border border-border bg-panel/40 text-text hover:border-accent hover:text-accent backdrop-blur",
     ghost:

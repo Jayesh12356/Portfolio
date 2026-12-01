@@ -67,7 +67,7 @@ export function Navbar() {
           className="flex items-center gap-2.5"
           data-cursor="hover"
         >
-          <span className="relative grid h-9 w-9 place-items-center rounded-full bg-accent text-bg shadow-[var(--accent-glow)]">
+          <span className="relative grid h-9 w-9 place-items-center rounded-full bg-accent text-on-accent shadow-[var(--accent-glow)]">
             <span className="font-display text-lg leading-none">J</span>
             <span className="absolute inset-0 -z-10 animate-pulse rounded-full bg-accent/40 blur-xl" />
           </span>

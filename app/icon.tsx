@@ -15,7 +15,7 @@ export default function Icon() {
           alignItems: "center",
           justifyContent: "center",
           background: THEME_COLORS.accent,
-          color: THEME_COLORS.bg,
+          color: THEME_COLORS.onAccent,
           fontSize: 22,
           fontWeight: 900,
           fontFamily: "Arial Black, sans-serif",

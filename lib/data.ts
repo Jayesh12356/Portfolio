@@ -430,6 +430,22 @@ export const education = [
     detail:
       "Core foundation in computer science, software engineering, data structures, algorithms, database management, operating systems, and computer networks.",
   },
+  {
+    degree: "Higher Secondary — Science (CBSE)",
+    institute: "Kendriya Vidyalaya Jr. College",
+    period: "Jun 2017 – Mar 2019",
+    score: "90%",
+    detail:
+      "Senior secondary education in Science, Mathematics, and Computer Science fundamentals.",
+  },
+  {
+    degree: "Secondary School (CBSE)",
+    institute: "Datta Meghe World Academy School",
+    period: "Jun 2016 – Mar 2017",
+    score: "92.8%",
+    detail:
+      "Secondary school education under Central Board of Secondary Education (CBSE).",
+  },
 ];
 
 export type Certification = {

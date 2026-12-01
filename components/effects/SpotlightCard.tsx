@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { useReducedMotion } from "framer-motion";
+import { ACTIVE_THEME } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -19,7 +20,7 @@ export function SpotlightCard({
   children,
   className,
   radius = 360,
-  intensity = 0.14,
+  intensity = ACTIVE_THEME.effects.spotlightAlpha,
 }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();

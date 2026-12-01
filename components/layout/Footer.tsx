@@ -43,7 +43,7 @@ export function Footer() {
               onClick={scrollTop}
               data-cursor="hover"
               aria-label="Scroll to top"
-              className="grid h-11 w-11 place-items-center rounded-full border border-accent/40 bg-accent/10 text-accent transition-colors hover:bg-accent hover:text-bg"
+              className="grid h-11 w-11 place-items-center rounded-full border border-accent/40 bg-accent/10 text-accent transition-colors hover:bg-accent hover:text-on-accent"
             >
               <ArrowUp size={16} />
             </button>

@@ -66,7 +66,7 @@ export function Certifications() {
                       <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-text-dim">
                         {c.date ?? "Verified credential"}
                       </span>
-                      <span className="grid h-9 w-9 place-items-center rounded-full bg-accent text-bg transition-transform duration-300 group-hover:rotate-45">
+                      <span className="grid h-9 w-9 place-items-center rounded-full bg-accent text-on-accent transition-transform duration-300 group-hover:rotate-45">
                         <Check size={14} strokeWidth={2} />
                       </span>
                     </div>

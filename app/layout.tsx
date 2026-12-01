@@ -1,5 +1,5 @@
 import { profile } from "@/lib/data";
-import { THEME_COLORS } from "@/lib/theme";
+import { getActiveTheme, getThemeCssVariables } from "@/lib/theme";
 import type { Metadata } from "next";
 import { anton, geist, jetbrainsMono } from "./fonts";
 import { SmoothScroll } from "@/components/effects/SmoothScroll";
@@ -16,13 +16,26 @@ const title = `${profile.name} — ${profile.title}`;
 const description =
   "Enterprise AI & GenAI Engineer at Jio Platforms Limited with an M.Tech in Software Systems from BITS Pilani. Engineering agentic AI, MCP integrations, role-aware RAG, AI governance, and scalable Python backend systems.";
 
+const activeTheme = getActiveTheme();
+
 export const metadata: Metadata = {
   title,
   description,
   metadataBase: new URL(portfolioUrl),
   alternates: { canonical: "/" },
-  openGraph: { title, description, type: "website", url: "/", images: [{ url: "/me.jpg", alt: profile.name }] },
-  twitter: { card: "summary_large_image", title, description, images: ["/me.jpg"] },
+  openGraph: {
+    title,
+    description,
+    type: "website",
+    url: "/",
+    images: [{ url: activeTheme.portrait, alt: profile.name }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [activeTheme.portrait],
+  },
 };
 
 const person = {
@@ -52,7 +65,7 @@ const person = {
 };
 
 export const viewport = {
-  themeColor: THEME_COLORS.bg,
+  themeColor: activeTheme.colors.bg,
 };
 
 export default function RootLayout({
@@ -63,6 +76,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme={activeTheme.id}
+      style={getThemeCssVariables(activeTheme)}
       className={`${anton.variable} ${geist.variable} ${jetbrainsMono.variable}`}
     >
       <body className="bg-bg text-text antialiased">

@@ -1,19 +1,23 @@
 @import "tailwindcss";
 
-@theme inline {
+@theme {
   --color-bg: #0a0a0a;
-  --color-panel: #141416;
-  --color-panel-2: #1a1a1d;
-  --color-panel-3: #202024;
-  --color-border: #2a2a2e;
-  --color-border-soft: #1f1f23;
-  --color-text: #f5f5f5;
-  --color-text-mute: #9a9a9f;
-  --color-text-dim: #939398;
-  --color-accent: #ff2e63;
-  --color-accent-soft: #ff5c83;
-  --color-accent-deep: #c4194a;
+  --color-panel: #111417;
+  --color-panel-2: #171b20;
+  --color-panel-3: #1e2329;
+  --color-border: #262c33;
+  --color-border-soft: #1b2026;
+  --color-text: #f3f6f8;
+  --color-text-mute: #949fa8;
+  --color-text-dim: #8b96a0;
+  --color-accent: #00d9ff;
+  --color-accent-soft: #5ce8ff;
+  --color-accent-deep: #0099b8;
+  --color-accent-highlight: #a6f4ff;
+  --color-on-accent: #061014;
+}
 
+@theme inline {
   --font-display: var(--font-anton), "Bebas Neue", "Arial Narrow", sans-serif;
   --font-sans: var(--font-geist), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", Menlo, monospace;
@@ -21,13 +25,21 @@
 
 :root {
   color-scheme: dark;
-  --accent-rgb: 255, 46, 99;
+  --accent-rgb: 0, 217, 255;
   --bg-rgb: 10, 10, 10;
-  --accent-glow: 0 0 24px rgba(var(--accent-rgb), 0.45),
-    0 0 64px rgba(var(--accent-rgb), 0.25);
-  --accent-glow-strong: 0 0 12px rgba(var(--accent-rgb), 0.65),
-    0 0 40px rgba(var(--accent-rgb), 0.55),
-    0 0 96px rgba(var(--accent-rgb), 0.35);
+  --accent-glow: 0 0 22px rgba(var(--accent-rgb), 0.36),
+    0 0 58px rgba(var(--accent-rgb), 0.18);
+  --accent-glow-strong: 0 0 12px rgba(var(--accent-rgb), 0.55),
+    0 0 38px rgba(var(--accent-rgb), 0.42),
+    0 0 88px rgba(var(--accent-rgb), 0.24);
+  --text-glow: 0 0 18px rgba(var(--accent-rgb), 0.42),
+    0 0 36px rgba(var(--accent-rgb), 0.22);
+  --radial-glow: radial-gradient(
+    circle at center,
+    rgba(var(--accent-rgb), 0.15) 0%,
+    rgba(var(--accent-rgb), 0.04) 32%,
+    transparent 70%
+  );
 }
 
 * {
@@ -60,7 +72,7 @@ body {
 
 ::selection {
   background: var(--color-accent);
-  color: var(--color-bg);
+  color: var(--color-on-accent);
 }
 
 /* Scrollbar */
@@ -116,8 +128,7 @@ html.lenis body {
     box-shadow: var(--accent-glow-strong);
   }
   .text-glow {
-    text-shadow: 0 0 16px rgba(var(--accent-rgb), 0.55),
-      0 0 32px rgba(var(--accent-rgb), 0.35);
+    text-shadow: var(--text-glow);
   }
   .bg-grid {
     background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
@@ -125,12 +136,7 @@ html.lenis body {
     background-size: 48px 48px;
   }
   .bg-radial-glow {
-    background: radial-gradient(
-      circle at center,
-      rgba(var(--accent-rgb), 0.18) 0%,
-      rgba(var(--accent-rgb), 0.05) 30%,
-      transparent 70%
-    );
+    background: var(--radial-glow);
   }
   .mask-fade-edges {
     -webkit-mask-image: linear-gradient(

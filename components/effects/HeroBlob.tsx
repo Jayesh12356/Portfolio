@@ -107,7 +107,7 @@ function Blob() {
       uIntensity: { value: 0.32 },
       uColor: { value: new THREE.Color(THEME_COLORS.accent) },
       uBaseColor: { value: new THREE.Color(THEME_COLORS.bg) },
-      uHighlight: { value: new THREE.Color(THEME_COLORS.accent).lerp(new THREE.Color("#ffffff"), 0.28) },
+      uHighlight: { value: new THREE.Color(THEME_COLORS.accentHighlight) },
     }),
     []
   );
@@ -116,10 +116,10 @@ function Blob() {
     const styles = getComputedStyle(document.documentElement);
     const accent = styles.getPropertyValue("--color-accent").trim();
     const bg = styles.getPropertyValue("--color-bg").trim();
-    const soft = styles.getPropertyValue("--color-accent-soft").trim();
+    const highlight = styles.getPropertyValue("--color-accent-highlight").trim();
     if (accent) uniforms.uColor.value.set(accent);
     if (bg) uniforms.uBaseColor.value.set(bg);
-    if (soft) uniforms.uHighlight.value.set(soft).lerp(new THREE.Color("#ffffff"), 0.28);
+    if (highlight) uniforms.uHighlight.value.set(highlight);
   }, [uniforms]);
 
   useFrame(({ clock, pointer }) => {

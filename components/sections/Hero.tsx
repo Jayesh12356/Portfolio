@@ -17,6 +17,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { profile, socials } from "@/lib/data";
+import { ACTIVE_THEME } from "@/lib/theme";
 import { TextReveal } from "@/components/effects/TextReveal";
 import { TiltCard } from "@/components/effects/TiltCard";
 import { HeroBlob } from "@/components/effects/HeroBlob";
@@ -348,7 +349,7 @@ function PortraitCard() {
       >
         {!imageError ? (
           <Image
-            src="/me.jpg"
+            src={ACTIVE_THEME.portrait}
             alt={profile.name}
             fill
             priority

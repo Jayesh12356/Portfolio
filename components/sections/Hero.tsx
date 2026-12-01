@@ -209,13 +209,13 @@ export function Hero() {
           <div className="mt-4 grid grid-cols-2 gap-3 md:hidden">
             <div className="rounded-2xl border border-border bg-panel/80 p-3.5 backdrop-blur">
               <div className="font-mono text-[9px] uppercase tracking-[0.26em] text-accent">
-                / Since
+                / Experience
               </div>
               <div className="mt-1 font-display text-xl leading-none">
-                June 2022
+                4+ Years
               </div>
               <div className="mt-1 text-[11px] text-text-mute">
-                engineering at Jio
+                Enterprise Engineering
               </div>
             </div>
             <div className="rounded-2xl border border-border bg-panel/80 p-3.5 backdrop-blur">
@@ -245,17 +245,17 @@ export function Hero() {
                 repeat: Infinity,
                 delay: offset + 1.7,
               }}
-              className="w-44 rounded-2xl border border-border bg-panel/80 p-4 backdrop-blur shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
+              className="w-48 rounded-2xl border border-border bg-panel/80 p-4 backdrop-blur shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
               data-cursor="hover"
             >
               <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent">
-                / Since
+                / Experience
               </div>
               <div className="mt-1.5 font-display text-2xl leading-none">
-                June 2022
+                4+ Years
               </div>
               <div className="mt-1 text-xs text-text-mute">
-                engineering at Jio
+                Enterprise Engineering
               </div>
             </motion.div>
           </motion.div>
@@ -350,7 +350,7 @@ function PortraitCard() {
         {!imageError ? (
           <Image
             src={ACTIVE_THEME.portrait}
-            alt={profile.name}
+            alt={`${profile.name} — ${profile.title}`}
             fill
             priority
             sizes="(max-width: 768px) 100vw, 480px"

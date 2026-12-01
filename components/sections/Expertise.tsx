@@ -85,7 +85,7 @@ export function Expertise() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.6 }}
-          className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2"
+          className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3"
         >
           <CapabilityStrip
             label="Supporting Frontend Stack"
@@ -93,8 +93,13 @@ export function Expertise() {
             items={supportingCapabilities.frontend}
           />
           <CapabilityStrip
+            label="Framework Familiarity"
+            badge="Supporting knowledge"
+            items={supportingCapabilities.frameworks}
+          />
+          <CapabilityStrip
             label="Active Learning Roadmap"
-            badge="Ongoing exploration"
+            badge="Ongoing learning"
             items={supportingCapabilities.learning}
           />
         </motion.div>
@@ -114,7 +119,7 @@ function ExpertiseCard({
 }) {
   const isAccent = index === 0;
   const Icon = DOMAIN_ICONS[item.id] ?? Sparkles;
-  const isExploration = item.status === "Active Exploration";
+  const isExploration = item.status === "Personal Exploration";
 
   return (
     <TiltCard intensity={isFullSpan ? 2 : 4} className="h-full">
@@ -138,7 +143,7 @@ function ExpertiseCard({
               <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-border bg-bg/60 text-accent transition-colors duration-300 group-hover:border-accent/50">
                 <Icon size={14} strokeWidth={1.7} />
               </span>
-              <span>{item.title}</span>
+              <span>{item.focus}</span>
             </span>
             <span className="shrink-0 text-accent">
               /{String(index + 1).padStart(2, "0")}
@@ -147,8 +152,8 @@ function ExpertiseCard({
 
           <div className="flex flex-col gap-2.5">
             <div className="flex flex-wrap items-center gap-3">
-              <h3 className="font-display text-[clamp(2rem,3.1vw,2.75rem)] leading-tight transition-colors group-hover:text-accent">
-                {item.focus}
+              <h3 className="font-display text-[clamp(1.65rem,2.6vw,2.3rem)] leading-[1.05] transition-colors group-hover:text-accent">
+                {item.title}
               </h3>
               <span
                 className={cn(

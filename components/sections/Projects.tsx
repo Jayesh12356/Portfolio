@@ -39,9 +39,9 @@ export function Projects() {
           <div className="flex flex-col gap-6">
             <SectionLabel>Selected work</SectionLabel>
             <h2 className="font-display text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.95] tracking-tight">
-              <TextReveal text="AI projects" by="word" className="block" />
+              <TextReveal text="Selected AI" by="word" className="block" />
               <TextReveal
-                text="& explorations."
+                text="Engineering Projects."
                 by="word"
                 delay={0.1}
                 className="block text-accent text-glow"
@@ -231,19 +231,19 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               >
                 <div className="grid grid-cols-1 gap-3 border-t border-border/70 pt-4 sm:grid-cols-2">
                   <DetailTile
-                    label="Problem & Solution"
-                    body={project.problemSolution}
+                    label="Objective & Problem"
+                    body={project.objectiveProblem}
                   />
                   <DetailTile
-                    label="Technical Architecture"
-                    body={project.architecture}
+                    label="Solution & Engineering Decisions"
+                    body={project.solutionDecisions}
                   />
                   <DetailTile
-                    label="Reliability & Controls"
+                    label="Reliability & Security"
                     body={project.reliability}
                   />
                   <DetailTile
-                    label="Scope & Outcome"
+                    label="Outcome & Status"
                     body={project.outcome}
                     accent
                   />
@@ -602,9 +602,9 @@ function VisionVisual({ reduce }: { reduce: boolean }) {
 
       <div className="grid grid-cols-3 gap-2">
         {[
-          { label: "Detect", boxLeft: "18%" },
-          { label: "Track", boxLeft: "42%" },
-          { label: "Reason (VLM)", boxLeft: "56%" },
+          { label: "YOLO · SAM 3", sub: "Detect & Segment", boxLeft: "18%" },
+          { label: "Deep OC-SORT", sub: "Track Objects", boxLeft: "42%" },
+          { label: "VLM · Milvus", sub: "Events & Search", boxLeft: "56%" },
         ].map((step, i) => (
           <motion.div
             key={step.label}
@@ -614,7 +614,7 @@ function VisionVisual({ reduce }: { reduce: boolean }) {
             transition={{ delay: i * 0.14 }}
             className="overflow-hidden rounded-lg border border-border bg-panel/85"
           >
-            <div aria-hidden className="relative h-16 border-b border-border bg-grid">
+            <div aria-hidden className="relative h-14 border-b border-border bg-grid">
               <motion.span
                 animate={
                   reduce
@@ -627,12 +627,12 @@ function VisionVisual({ reduce }: { reduce: boolean }) {
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="absolute top-4 h-7 w-7 border border-accent bg-accent/15"
+                className="absolute top-3.5 h-6 w-6 border border-accent bg-accent/15"
                 style={{ left: step.boxLeft }}
               />
               {!reduce && (
                 <motion.span
-                  animate={{ y: [0, 56, 0] }}
+                  animate={{ y: [0, 50, 0] }}
                   transition={{
                     duration: 3.2,
                     delay: i * 0.3,
@@ -643,15 +643,20 @@ function VisionVisual({ reduce }: { reduce: boolean }) {
                 />
               )}
             </div>
-            <div className="py-2 text-center font-mono text-[10px] text-text">
-              {step.label}
+            <div className="px-1.5 py-2 text-center">
+              <div className="truncate font-mono text-[9px] text-text">
+                {step.label}
+              </div>
+              <div className="truncate font-mono text-[8px] text-text-dim">
+                {step.sub}
+              </div>
             </div>
           </motion.div>
         ))}
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-text-dim">
-        {["Occlusion", "Low Light", "Latency", "Searchable Events"].map((tag) => (
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-text-dim">
+        {["Low Light", "Occlusion", "Latency", "Kafka · Searchable Events"].map((tag) => (
           <span
             key={tag}
             className="rounded border border-border/80 bg-panel/70 px-2 py-0.5"

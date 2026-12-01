@@ -28,10 +28,10 @@ const cardItem: Variants = {
 const SPECIALIZATIONS = ["GenAI", "Agents", "RAG", "MCP", "Governance", "Cloud"];
 
 const CRED_STATS: Array<{ value: string; label: string }> = [
-  { value: "Jun 2022", label: "Joined Jio" },
-  { value: "10k+", label: "Platform users" },
-  { value: "SDE II", label: "Enterprise AI" },
-  { value: "8.1", label: "M.Tech CGPA · BITS" },
+  { value: "4+ Years", label: "Engineering Experience" },
+  { value: "10K+", label: "Enterprise Platform Users" },
+  { value: "SDE II", label: "Current Role" },
+  { value: "M.Tech", label: "BITS Pilani" },
 ];
 
 export function About() {
@@ -120,10 +120,10 @@ export function About() {
                         key={s.label}
                         className="rounded-xl border border-border/60 bg-panel-2/40 px-3 py-2.5 backdrop-blur-sm transition-colors duration-300 hover:border-accent/40"
                       >
-                        <div className="font-display text-2xl leading-none">
+                        <div className="font-display text-xl leading-none sm:text-2xl">
                           {s.value}
                         </div>
-                        <div className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.22em] text-text-mute">
+                        <div className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-text-mute">
                           / {s.label}
                         </div>
                       </div>

@@ -10,11 +10,11 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/jayesh-koli-042357227/",
   github: "https://github.com/Jayesh12356",
   intro:
-    "At Jio Platforms Limited, I engineer enterprise AI systems connecting LLM reasoning, Python agent orchestration, MCP tool integrations, and role-aware RAG with reliable backend architecture.",
+    "With 4+ years of enterprise engineering at Jio Platforms Limited, I architect Generative AI and Agentic AI systems — uniting LLMs, custom Python orchestration, MCP, and role-aware RAG with scalable backend and distributed architecture.",
   about: [
-    "I joined Jio Platforms Limited in June 2022 building scalable backend services for finance, procurement, and corporate operations. Working with deterministic approval rules, access boundaries, and asynchronous events shaped how I architect AI systems today.",
-    "My work spans Generative AI, Agentic AI, LLMs, RAG, MCP, and AI-powered developer automation — complemented by hands-on exploration of Computer Vision, Vision Language Models (VLMs), and multimodal AI.",
-    "Alongside industry work, I completed my M.Tech in Software Systems at BITS Pilani. I approach AI as an end-to-end systems engineering discipline grounded in Python, distributed systems, cloud-native architecture, security, governance, and cost-efficient execution.",
+    "Starting in June 2022 with enterprise backend and distributed systems at Jio Platforms Limited, I built finance and procurement services grounded in deterministic rules, access controls, and event-driven reliability.",
+    "Today, my work focuses on Generative AI and LLM engineering, custom plain-Python Agentic AI and MCP integrations, permission-aware RAG, and AI-powered software engineering automation — alongside active personal exploration in Computer Vision and multimodal AI.",
+    "With an M.Tech in Software Systems from BITS Pilani, I engineer AI solutions end-to-end with security, governance, human oversight, and cost-efficient execution built in.",
   ],
 };
 
@@ -50,10 +50,10 @@ export const expertise: ExpertiseDomain[] = [
   {
     id: "genai-llm",
     title: "Generative AI & LLM Engineering",
-    focus: "Grounded LLMs",
-    status: "Enterprise Core",
+    focus: "Grounded Retrieval & Generation",
+    status: "Production Engineering",
     detail:
-      "Designing role-scoped RAG pipelines, document chunking, vector indexing, query rephrasing, and conversational context caching for reliable enterprise grounding.",
+      "Designing role-scoped RAG pipelines with document chunking, vector indexing, metadata pre-filtering, query rephrasing, and conversational context caching for grounded outputs.",
     stack: [
       "LLMs",
       "RAG",
@@ -67,43 +67,42 @@ export const expertise: ExpertiseDomain[] = [
   {
     id: "agentic-mcp",
     title: "Agentic AI & MCP",
-    focus: "Tool Orchestration",
-    status: "Enterprise Core",
+    focus: "Custom Python Orchestration",
+    status: "Production Engineering",
     detail:
-      "Building custom plain-Python orchestrators with the OpenAI SDK and Model Context Protocol (MCP) to expose enterprise APIs and databases as authorized tools.",
+      "Implementing plain-Python agent orchestrators using the OpenAI Python SDK for direct control over tool selection, execution flow, state, context, and MCP authorization.",
     stack: [
-      "OpenAI SDK",
+      "Python",
+      "OpenAI Python SDK",
       "MCP",
       "Tool Calling",
-      "Context Management",
-      "Python Agents",
-      "LangGraph",
-      "CrewAI",
+      "Context & State",
+      "RBAC",
     ],
   },
   {
     id: "vision-multimodal",
     title: "Computer Vision & Multimodal AI",
-    focus: "Visual Perception",
-    status: "Active Exploration",
+    focus: "Proposed Pipeline Exploration",
+    status: "Personal Exploration",
     detail:
-      "Exploring how detection, tracking, and vision-language models convert sequential video frames into searchable event context under latency and occlusion constraints.",
+      "Exploring detection, segmentation, multi-object tracking, and Vision Language Models to transform video streams into searchable event context under low-light and latency constraints.",
     stack: [
-      "Computer Vision",
+      "YOLO",
+      "SAM 3",
+      "Deep OC-SORT",
       "VLMs",
-      "Multimodal AI",
-      "Object Detection",
-      "Video Analytics",
+      "InsightFace / ArcFace",
       "Milvus",
     ],
   },
   {
     id: "ai-automation",
     title: "AI Automation & Software Engineering",
-    focus: "Agentic DevOps",
-    status: "Enterprise Core",
+    focus: "Agentic SDLC Workflows",
+    status: "Production Engineering",
     detail:
-      "Wiring repository context, planning, code generation, and Playwright test feedback loops so business requirements become validated, Git-reviewed code changes.",
+      "Connecting functional requirements, repository standards, planning, code generation, and Playwright validation feedback loops to produce controlled, testable Git changes.",
     stack: [
       "Claude Code",
       "Cursor",
@@ -117,10 +116,10 @@ export const expertise: ExpertiseDomain[] = [
   {
     id: "backend-distributed",
     title: "Backend & Distributed Systems",
-    focus: "Core Architecture",
+    focus: "Event-Driven Enterprise Core",
     status: "4+ Yrs Foundation",
     detail:
-      "Engineering resilient REST APIs, event-driven messaging, and compliance-sensitive finance and procurement workflows backed by deterministic rules and SAP.",
+      "Building resilient REST APIs, asynchronous messaging, and SAP-integrated finance and procurement platforms backed by deterministic business rules and strict access boundaries.",
     stack: [
       "Python",
       "FastAPI",
@@ -137,10 +136,10 @@ export const expertise: ExpertiseDomain[] = [
   {
     id: "cloud-infra",
     title: "Cloud & AI Infrastructure",
-    focus: "Scalable Runtimes",
-    status: "Infrastructure",
+    focus: "Data & Container Runtimes",
+    status: "Supporting Infrastructure",
     detail:
-      "Containerizing AI and backend services across relational, document, and vector data stores with clean deployment boundaries for cloud-native enterprise workloads.",
+      "Structuring containerized services alongside relational, document, and vector data stores for reliable cloud-native enterprise deployments.",
     stack: [
       "Docker",
       "Kubernetes",
@@ -149,68 +148,65 @@ export const expertise: ExpertiseDomain[] = [
       "MongoDB",
       "MariaDB",
       "Oracle",
-      "REST APIs",
     ],
   },
   {
     id: "governance-reliability",
     title: "AI Governance & Reliability",
-    focus: "Trustworthy Systems",
-    status: "Cross-Platform",
+    focus: "Evaluation & Responsible Control",
+    status: "Cross-Platform Initiative",
     detail:
-      "Embedding curated test-case evaluation, confidence-based routing, human-in-the-loop approvals, RBAC boundaries, auditability, and token-aware cost control across workflows.",
+      "Integrating curated evaluation test cases, confidence-based routing, human-in-the-loop reviews, RBAC enforcement, audit trails, and token-aware cost monitoring across AI workflows.",
     stack: [
       "LLM Evaluation",
       "Human-in-the-Loop",
       "Confidence Routing",
-      "RBAC",
       "Auditability",
       "Observability",
-      "Token Optimization",
+      "Token Monitoring",
     ],
   },
 ];
 
 export const supportingCapabilities = {
   frontend: ["JavaScript", "React.js", "Next.js", "Redux", "Tailwind CSS"],
+  frameworks: ["LangGraph (familiarity)", "CrewAI (familiarity)"],
   learning: [
     "Multimodal RAG",
     "Persistent Agent Memory",
     "Model Serving & Quantization",
-    "Fine-Tuning (LoRA / PEFT)",
+    "Fine-Tuning (LoRA / QLoRA / PEFT)",
   ],
 };
 
 export const skillTape = [
   "Generative AI",
   "Agentic AI",
-  "LLMs",
-  "RAG",
+  "Custom Python Agents",
+  "OpenAI Python SDK",
   "MCP",
-  "Python",
-  "OpenAI SDK",
-  "Claude Code",
-  "Tool Calling",
-  "Embeddings",
+  "RAG",
   "AI Governance",
-  "Computer Vision",
+  "Claude Code",
+  "Cursor",
+  "n8n",
+  "Playwright",
   "VLMs",
+  "Computer Vision",
 ];
 
 export const skillTapeSecondary = [
   "FastAPI",
   "Node.js",
-  "n8n",
-  "Cursor",
-  "Playwright",
-  "Azure DevOps",
-  "pgvector",
-  "Milvus",
-  "FAISS",
+  "Express.js",
   "Kafka",
   "RabbitMQ",
   "PostgreSQL",
   "Redis",
+  "pgvector",
+  "Milvus",
+  "FAISS",
+  "Azure DevOps",
   "Docker",
   "Kubernetes",
   "SAP Integration",
@@ -231,35 +227,36 @@ export const roles = [
     domain: "Enterprise AI & GenAI",
     period: "Jul 2023 – Present",
     summary:
-      "Designing and engineering enterprise AI systems combining Generative AI, agent orchestration, intelligent automation, and scalable backend architecture across finance, procurement, and corporate services.",
+      "Architecting enterprise AI systems at Jio Platforms Limited across finance, procurement, and corporate services with custom Python orchestration and scalable, secure backend architecture.",
     highlights: [
-      "Built plain-Python agent workflows with LLM SDKs, MCP tool calling, state management, and controlled execution.",
-      "Developed an agentic software engineering SDK integrating Claude Code, Cursor, MCP, n8n, Azure DevOps, and Playwright validation.",
-      "Engineered role-aware document intelligence with embeddings, metadata pre-filtering, and conversational context caching.",
-      "Implemented LLM evaluation, confidence-based routing, human-in-the-loop oversight, RBAC, and cost-aware execution controls.",
+      "Built custom plain-Python agent orchestrators with the OpenAI Python SDK, MCP-enabled enterprise tool integrations, state management, and RBAC validation.",
+      "Developed an agentic software engineering SDK linking Claude Code, Cursor, MCP, n8n, Azure DevOps, and Playwright validation loops.",
+      "Engineered role-aware document intelligence and RAG pipelines with metadata pre-filtering, query rephrasing, and conversational context caching.",
+      "Implemented LLM evaluation test cases, confidence-based routing, human-in-the-loop reviews, auditability, and cost-aware token controls.",
     ],
-    skills: ["Generative AI", "Agentic AI", "LLMs", "Python", "RAG", "MCP"],
+    skills: ["Generative AI", "Agentic AI", "OpenAI SDK", "Python", "RAG", "MCP"],
   },
   {
     title: "Software Developer Engineer I",
     domain: "Backend Engineering",
     period: "Jun 2022 – Jun 2023",
     summary:
-      "Developed scalable enterprise backend services and distributed workflows for finance, procurement, and internal corporate platforms.",
+      "Built scalable backend services, enterprise REST APIs, and distributed workflows supporting finance, procurement, and internal corporate applications.",
     highlights: [
-      "Built Node.js, Express.js, and Frappe/Python REST APIs with role-based access controls and enterprise validation rules.",
-      "Contributed to RabbitMQ and Node.js event-driven services powering real-time dashboards and asynchronous notifications.",
+      "Developed enterprise finance and procurement backend services and REST APIs using Node.js, Express.js, and Frappe/Python.",
+      "Integrated SAP approval workflows, deterministic business validation rules, and role-based access controls across corporate applications.",
+      "Contributed to RabbitMQ and Node.js asynchronous event-driven services powering real-time dashboards, notifications, and backend performance optimizations.",
     ],
-    skills: ["Backend Development", "Node.js", "Python", "REST APIs", "RabbitMQ"],
+    skills: ["Backend Engineering", "Node.js", "Python", "REST APIs", "SAP", "RabbitMQ"],
   },
 ];
 
-// Reported enterprise platform outcomes across the Jio Platforms tenure.
+// Reported tenure-wide enterprise outcomes from resume and professional context.
 export const impact = [
   {
     metric: "30%",
     metricLabel: "Response times",
-    scope: "Backend & Architecture",
+    scope: "Backend Optimization",
     text: "Improved system response times through backend architectural and performance optimizations.",
   },
   {
@@ -272,19 +269,19 @@ export const impact = [
     metric: "20%",
     metricLabel: "Procurement cycles",
     scope: "Financial Platform",
-    text: "Reduced procurement cycle times through engineering work on a scalable enterprise financial management platform.",
+    text: "Reduced procurement cycle times through work on a scalable enterprise financial management platform.",
   },
   {
     metric: "35%",
     metricLabel: "Delivery latency",
-    scope: "Event-Driven Services",
-    text: "Improved information delivery latency using RabbitMQ and Node.js event-driven services for real-time dashboards and notifications.",
+    scope: "Event-Driven Systems",
+    text: "Improved information delivery latency using RabbitMQ and Node.js services for real-time dashboards and notifications.",
   },
   {
     metric: "10k+",
     metricLabel: "Enterprise users",
-    scope: "Platform Scale",
-    text: "Enterprise platforms across finance, procurement, and corporate services supported across Jio with strict RBAC data boundaries.",
+    scope: "Platform Adoption",
+    text: "Enterprise platforms across finance, procurement, and corporate services supported company-wide with strict RBAC data boundaries.",
   },
 ];
 
@@ -298,8 +295,8 @@ export type Project = {
   statusTone: "enterprise" | "initiative" | "exploration";
   summary: string;
   flow: string[];
-  problemSolution: string;
-  architecture: string;
+  objectiveProblem: string;
+  solutionDecisions: string;
   reliability: string;
   outcome: string;
   stack: string[];
@@ -315,112 +312,190 @@ export const projects: Project[] = [
     status: "Enterprise Engineering",
     statusTone: "enterprise",
     summary:
-      "Converts functional business requirements into planned, validated, and testable code changes aligned with repository standards.",
-    flow: ["Requirements", "Plan", "Generate", "Validate / Test", "Refine", "Controlled Git"],
-    problemSolution:
-      "Manual handoffs between business specs, coding standards, and verification slow delivery. Built a multi-stage agentic workflow linking requirement analysis, planning, code generation, and refinement.",
-    architecture:
-      "Integrates Cursor, Claude, Claude Code, MCP tools, n8n workflows, and Azure DevOps to supply repository-aware context, architectural constraints, and tool execution across stages.",
+      "End-to-end agentic development platform turning functional business requirements into planned, validated, and testable Git code changes.",
+    flow: [
+      "Requirements",
+      "Repository Context",
+      "Plan",
+      "Generate",
+      "Validate & Test",
+      "Refine",
+      "Controlled Git Operations",
+    ],
+    objectiveProblem:
+      "Translating functional specifications into codebase-compliant implementations manually introduces review bottlenecks and drift from repository standards.",
+    solutionDecisions:
+      "Engineered a multi-stage workflow integrating Claude Code, Cursor, MCP tools, n8n orchestration, and Azure DevOps so repository context and project constraints guide planning and code generation.",
     reliability:
-      "Automated Playwright validation runs execute against generated changes; test failures feed directly back into iterative refinement before controlled Git commits reach human review.",
+      "Automated Playwright validation executes against generated implementations; test failures feed directly back into iterative refinement prior to controlled Git operations.",
     outcome:
-      "Establishes structured, repeatable, and reviewable AI-assisted software delivery within enterprise engineering standards.",
-    stack: ["Python", "Claude Code", "Cursor", "MCP", "n8n", "Azure DevOps", "Playwright", "Git"],
+      "Enterprise engineering platform delivering structured, repeatable, and reviewable AI-assisted software delivery without fabricated productivity claims.",
+    stack: [
+      "Python",
+      "Claude Code",
+      "Cursor",
+      "MCP",
+      "n8n",
+      "Azure DevOps",
+      "Playwright",
+      "Git",
+    ],
   },
   {
     id: "teams",
     index: "02",
     title: "TeamsMind",
     subtitle: "Enterprise Agentic AI & MCP Platform",
-    tagline: "AI agents · Enterprise integration",
+    tagline: "Custom Python agents · MCP · Enterprise integration",
     status: "Enterprise Engineering",
     statusTone: "enterprise",
     summary:
-      "Unified conversational interface allowing employees to query information and execute actions across multiple onboarded enterprise applications.",
-    flow: ["User Request", "Python Orchestrator", "Authorized MCP Tools", "Enterprise Services", "Response"],
-    problemSolution:
-      "Employees navigate fragmented internal portals to look up records or trigger workflows. Built a single conversational platform connecting natural-language intent to real enterprise operations.",
-    architecture:
-      "Custom agent orchestrator implemented in plain Python using the OpenAI Python SDK for explicit control over tool selection, conversation state, and execution flow, backed by MCP integrations exposing APIs and databases.",
+      "Enterprise conversational AI platform connecting natural-language requests to onboarded business applications through a custom plain-Python orchestrator and MCP.",
+    flow: [
+      "User Request",
+      "Python Agent Orchestrator",
+      "Authorized MCP Tools",
+      "Enterprise Applications",
+      "Response",
+    ],
+    objectiveProblem:
+      "Employees navigate fragmented internal portals to look up enterprise data or execute operational actions, creating friction across business applications.",
+    solutionDecisions:
+      "Built a custom orchestrator directly in plain Python with the OpenAI Python SDK — retaining explicit control over intent interpretation, tool selection, conversation context, and state without relying on LangChain, LangGraph, or CrewAI — paired with MCP API and database integrations.",
     reliability:
-      "Every MCP tool invocation is gated by authentication, RBAC authorization, and strict input validation as new business applications are onboarded.",
+      "Enforces authentication, RBAC authorization, and strict input validation before every MCP tool invocation as enterprise applications are onboarded.",
     outcome:
-      "Delivers unified, permission-scoped conversational and action-oriented access across connected enterprise systems.",
-    stack: ["Python", "OpenAI SDK", "MCP", "Tool Calling", "REST APIs", "RBAC"],
+      "Unified, permission-controlled conversational access and action execution across connected enterprise systems.",
+    stack: [
+      "Python",
+      "OpenAI Python SDK",
+      "MCP",
+      "Tool Calling",
+      "REST APIs",
+      "RBAC",
+    ],
   },
   {
     id: "rag",
     index: "03",
     title: "Contract & Financial Document Intelligence",
-    subtitle: "Enterprise Document AI & RAG",
+    subtitle: "Enterprise Document AI & Permission-Aware RAG",
     tagline: "GenAI · Role-aware RAG",
     status: "Enterprise Engineering",
     statusTone: "enterprise",
     summary:
-      "Role-aware document assistant helping employees locate and interpret contract terms and financial guidance strictly within their access permissions.",
-    flow: ["Documents", "Ingestion & Index", "Authorized Retrieval", "Context Cache", "Grounded Answer"],
-    problemSolution:
-      "Searching dense contractual and financial repositories manually is slow, while naive RAG risks exposing restricted files or wasting tokens on irrelevant documents.",
-    architecture:
-      "Combines document ingestion, chunking, embeddings, and vector search with summary- and metadata-driven categorization plus conversational caching for retrieved chunks, vectors, and Q&A.",
+      "Permission-aware document intelligence assistant helping employees interpret contracts and financial guidance strictly within authorized enterprise access scopes.",
+    flow: [
+      "Documents",
+      "Ingestion & Metadata",
+      "Chunk & Embed",
+      "Permission Filter",
+      "Context Cache",
+      "Grounded Answer",
+    ],
+    objectiveProblem:
+      "Manual review of dense financial and contractual repositories is slow, while naive RAG pipelines risk exposing unauthorized records or incurring excess token overhead.",
+    solutionDecisions:
+      "Combines document ingestion, metadata extraction and enrichment, chunking, embeddings, and vector indexing with query rephrasing and conversational context caching across retrieved chunks, vectors, and Q&A.",
     reliability:
-      "Enforces role-level and personal-level sharing controls before evidence reaches the LLM, using query rephrasing and structured grounded prompts to curb redundant retrieval and hallucinations.",
+      "Enforces role-level and personal-level sharing permissions and summary/metadata scoping before restricted context reaches the LLM, using grounded prompts for hallucination mitigation.",
     outcome:
-      "Accelerates access to relevant contract and policy details while preserving strict privacy boundaries and reducing unnecessary token consumption.",
-    stack: ["Python", "RAG", "Embeddings", "Vector Search", "Metadata Filtering", "RBAC"],
+      "Streamlined access to relevant contractual and financial insights with strict privacy boundaries and reduced redundant retrieval.",
+    stack: [
+      "Python",
+      "RAG",
+      "Embeddings",
+      "Vector Search",
+      "Metadata Filtering",
+      "Query Rephrasing",
+      "RBAC",
+    ],
   },
   {
     id: "vision",
     index: "04",
     title: "Vision Intelligence",
     subtitle: "Multimodal AI & Real-Time Video Analytics",
-    tagline: "Computer vision · VLMs · Proposed pipeline",
+    tagline: "Personal exploration · Proposed VLM pipeline",
     status: "Personal Exploration",
     statusTone: "exploration",
     summary:
-      "Exploring how computer vision and vision-language models transform sequential video frames into structured, searchable event descriptions.",
-    flow: ["Video Stream", "Detect & Track", "Temporal Reasoning (VLM)", "Searchable Events"],
-    problemSolution:
-      "Raw video feeds lack semantic structure for fast search or event review. Exploring modular pipelines combining spatial perception with temporal multimodal reasoning.",
-    architecture:
-      "Proposed architecture pairs object detection, segmentation, and multi-object tracking concepts with VLM scene interpretation and vector similarity indexing for event retrieval.",
+      "Ongoing exploration into transforming raw video streams into structured, searchable event intelligence using computer vision and Vision Language Models.",
+    flow: [
+      "Video Input",
+      "Detection",
+      "Segmentation & Tracking",
+      "Temporal Context",
+      "VLM Reasoning",
+      "Structured Events",
+      "Searchable Intelligence",
+    ],
+    objectiveProblem:
+      "Raw video feeds lack structured temporal semantics for real-time querying, while real-world streams suffer from low light, occlusion, and tight latency budgets.",
+    solutionDecisions:
+      "Exploring conceptual and prototype architectures pairing YOLO detection, SAM 3 segmentation, Deep OC-SORT multi-object tracking, VLM temporal reasoning, Kafka event streaming, and Milvus vector retrieval (with InsightFace/ArcFace studied purely as privacy-conscious reference concepts).",
     reliability:
-      "Focus areas investigate resilience under occlusion, low resolution, varying lighting, inference latency, and edge/compute trade-offs in real-time video streams.",
+      "Focuses on tracking consistency under occlusion, low-light robustness, real-time inference latency, temporal understanding, and searchable event indexing.",
     outcome:
-      "Active personal exploration and proposed portfolio architecture; no production deployment or benchmark metrics are claimed.",
-    stack: ["Computer Vision", "Multimodal AI", "VLMs", "Object Detection", "Video Analytics"],
+      "Clearly scoped personal exploration and proposed portfolio architecture — not a completed enterprise production deployment.",
+    stack: [
+      "Python",
+      "YOLO",
+      "SAM 3",
+      "Deep OC-SORT",
+      "VLMs",
+      "Multimodal AI",
+      "Kafka",
+      "Milvus",
+      "InsightFace / ArcFace",
+    ],
   },
   {
     id: "governance",
     index: "05",
     title: "LLM Evaluation, Monitoring & AI Governance",
-    subtitle: "Cross-Platform Reliability Initiative",
+    subtitle: "Cross-Platform AI Reliability Initiative",
     tagline: "LLMOps · Responsible AI · Control plane",
     status: "Cross-Platform Initiative",
     statusTone: "initiative",
     summary:
-      "Reliability and governance mechanisms ensuring enterprise AI workflows stay testable, auditable, cost-aware, and safe under human oversight.",
-    flow: ["Curated Evals", "Guardrails & RBAC", "Confidence Routing", "Human Review", "Audit Trail"],
-    problemSolution:
-      "Enterprise finance and compliance workflows cannot rely on unverified LLM outputs or unconstrained tool calls. Designed cross-cutting evaluation and control patterns across AI applications.",
-    architecture:
-      "Combines curated evaluation test sets, structured grading criteria, production feedback loops, confidence-based routing, and deterministic business-rule checkpoints.",
+      "Cross-platform reliability, evaluation, and governance mechanisms keeping enterprise AI workflows auditable, cost-aware, and grounded under human oversight.",
+    flow: [
+      "Curated Evals",
+      "Grounding Checks",
+      "Confidence Routing",
+      "Human-in-the-Loop",
+      "RBAC & Audit",
+      "Cost Control",
+    ],
+    objectiveProblem:
+      "Compliance-sensitive enterprise workflows cannot depend on unverified LLM outputs, opaque tool calls, or unbounded token costs.",
+    solutionDecisions:
+      "Established cross-platform governance patterns combining curated evaluation datasets, structured quality and grounding assessment, confidence-based routing, and deterministic business rules.",
     reliability:
-      "Enforces authentication, authorization, input validation, controlled tool execution, data boundaries, traceability, hallucination mitigation, and token-budget visibility.",
+      "Enforces RBAC and controlled tool access, human-in-the-loop review gates, auditability, observability traces, token usage monitoring, and cost-aware execution.",
     outcome:
-      "Supports trustworthy, auditable, and cost-conscious AI execution across compliance-sensitive enterprise environments.",
-    stack: ["LLM Evaluation", "AI Governance", "Human-in-the-Loop", "RBAC", "Observability"],
+      "Supports trustworthy, auditable enterprise AI execution without fabricating benchmark scores or external compliance certifications.",
+    stack: [
+      "LLM Evaluation",
+      "AI Governance",
+      "Human-in-the-Loop",
+      "Confidence Routing",
+      "RBAC",
+      "Observability",
+      "Token Monitoring",
+    ],
   },
 ];
 
 export const education = [
   {
-    degree: "M.Tech in Software Systems",
-    institute: "BITS Pilani · Work Integrated Learning Programme",
+    degree: "M.Tech – Software Systems",
+    institute: "BITS Pilani · Work Integrated Learning Programme (WILP)",
     period: "Jun 2022 – Jun 2026",
     score: "CGPA 8.1",
     detail:
-      "Specialization covering software architecture, distributed systems, middleware, stream processing, software-defined networking, and scalable enterprise systems.",
+      "Specialization in Software Systems covering software architecture, distributed systems, middleware, stream processing, software-defined networking, and scalable enterprise systems.",
   },
   {
     degree: "Bachelor of Computer Science",
@@ -428,10 +503,10 @@ export const education = [
     period: "2019 – 2022",
     score: "CGPA 9.0",
     detail:
-      "Core foundation in computer science, software engineering, data structures, algorithms, database management, operating systems, and computer networks.",
+      "Foundation in computer science, software engineering, data structures, algorithms, database management, operating systems, and computer networks.",
   },
   {
-    degree: "Higher Secondary — Science (CBSE)",
+    degree: "Higher Secondary (CBSE — Science)",
     institute: "Kendriya Vidyalaya Jr. College",
     period: "Jun 2017 – Mar 2019",
     score: "90%",

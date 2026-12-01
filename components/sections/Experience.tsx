@@ -216,7 +216,7 @@ function MetricCountUp({
   index: number;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.5 });
+  const inView = useInView(ref, { once: true, amount: 0.1 });
 
   useEffect(() => {
     if (!inView || !ref.current) return;
@@ -238,7 +238,7 @@ function MetricCountUp({
     const obj = { v: 0 };
     const tween = gsap.to(obj, {
       v: target,
-      duration: 1.6,
+      duration: 1.5,
       ease: "power3.out",
       delay: index * 0.05,
       onUpdate: () => {
@@ -252,15 +252,17 @@ function MetricCountUp({
     });
     return () => {
       tween.kill();
+      if (ref.current) ref.current.textContent = value;
     };
   }, [inView, value, index]);
 
   return (
     <span
       ref={ref}
+      aria-label={value}
       className="font-display text-[clamp(3rem,8vw,5rem)] leading-none tracking-tight text-accent text-glow md:w-36"
     >
-      0
+      {value}
     </span>
   );
 }

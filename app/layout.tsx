@@ -14,7 +14,7 @@ import "./globals.css";
 const portfolioUrl = "https://portfoliovercel-ebon.vercel.app";
 const title = `${profile.name} — ${profile.title}`;
 const description =
-  "Enterprise AI & GenAI Engineer at Jio Platforms Limited with an M.Tech in Software Systems from BITS Pilani. Engineering agentic AI, MCP integrations, role-aware RAG, AI governance, and scalable Python backend systems.";
+  "Jayesh Koli — Enterprise AI & GenAI Engineer with 4+ years at Jio Platforms Limited and an M.Tech in Software Systems from BITS Pilani. Building custom Python agents, MCP integrations, role-aware RAG, AI automation, and governed enterprise systems.";
 
 const activeTheme = getActiveTheme();
 
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     description,
     type: "website",
     url: "/",
-    images: [{ url: activeTheme.portrait, alt: profile.name }],
+    images: [{ url: activeTheme.portrait, alt: title }],
   },
   twitter: {
     card: "summary_large_image",
@@ -57,6 +57,7 @@ const person = {
     "Large Language Models",
     "Retrieval-Augmented Generation",
     "Model Context Protocol",
+    "OpenAI Python SDK",
     "AI Governance",
     "Python",
     "Distributed Systems",

@@ -20,3 +20,6 @@ tsconfig.tsbuildinfo
 # raw image source - 26 MB, only needed locally to regenerate public/me.jpg
 linkdin dp.png
 linkedin dp.png
+
+# Private content handoff
+/PROFILE_CONTEXT.md

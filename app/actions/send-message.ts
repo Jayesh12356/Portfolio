@@ -61,7 +61,7 @@ function renderHtml(input: { name: string; email: string; message: string }) {
           <td style="padding:14px 18px;font-size:14px;color:#eaeaea;line-height:1.6;">${safeMessage}</td>
         </tr>
       </table>
-      <p style="margin:24px 0 0;font-size:12px;color:#6a6a70;">Sent from jayeshkoli.dev contact form. Reply directly to this email to reach the sender.</p>
+      <p style="margin:24px 0 0;font-size:12px;color:#6a6a70;">Sent from the portfolio contact form. Reply directly to this email to reach the sender.</p>
     </div>
   </body>
 </html>`;
@@ -77,7 +77,7 @@ Message:
 ${input.message}
 
 ---
-Sent from jayeshkoli.dev contact form. Reply directly to this email to reach the sender.`;
+Sent from the portfolio contact form. Reply directly to this email to reach the sender.`;
 }
 
 export async function sendMessage(formData: FormData): Promise<SendResult> {

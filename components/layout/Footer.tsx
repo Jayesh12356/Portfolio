@@ -5,7 +5,10 @@ import { profile, socials } from "@/lib/data";
 import { MagneticButton } from "@/components/effects/MagneticButton";
 
 export function Footer() {
-  const scrollTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+  const scrollTop = () => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" });
+  };
 
   return (
     <footer className="relative border-t border-border/70 bg-bg">

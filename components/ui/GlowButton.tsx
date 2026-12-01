@@ -87,6 +87,7 @@ export const GlowButton = forwardRef<HTMLAnchorElement, Props>(function GlowButt
         ref={ref}
         href={href}
         target={target}
+        rel={target === "_blank" ? "noopener noreferrer" : undefined}
         download={download as string | undefined}
         className={cn("inline-block", wrapperClassName)}
         data-cursor="hover"

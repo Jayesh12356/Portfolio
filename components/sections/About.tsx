@@ -23,12 +23,12 @@ const cardItem: Variants = {
   },
 };
 
-const SPECIALIZATIONS = ["GenAI", "Backend", "RAG", "LLM Ops", "Cloud"];
+const SPECIALIZATIONS = ["Agents", "RAG", "MCP", "Backend", "Cloud"];
 
 const CRED_STATS: Array<{ value: string; label: string }> = [
-  { value: "4+ yrs", label: "Production GenAI" },
-  { value: "10k+", label: "Users at Jio" },
-  { value: "2", label: "LLM Systems Shipped" },
+  { value: "2022", label: "Joined Jio" },
+  { value: "10k+", label: "Enterprise users" },
+  { value: "SDE II", label: "Current role" },
   { value: "8.1", label: "M.Tech CGPA · BITS" },
 ];
 
@@ -44,9 +44,9 @@ export function About() {
           whileInView="show"
           viewport={{ once: true, amount: 0.3 }}
           variants={cardContainer}
-          className="relative"
+          className="relative self-start"
         >
-          <div className="relative w-full overflow-hidden rounded-3xl border border-border bg-panel shadow-[0_0_60px_rgba(255,46,99,0.10)] md:aspect-[4/5]">
+          <div className="relative w-full overflow-hidden rounded-3xl border border-border bg-panel shadow-[0_0_60px_rgba(255,46,99,0.10)] lg:aspect-[4/5]">
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-accent/15 via-transparent to-transparent" />
             <div className="pointer-events-none absolute inset-0 bg-grid opacity-25" />
             <div className="pointer-events-none absolute -inset-px rounded-3xl ring-1 ring-inset ring-accent/15" />
@@ -126,8 +126,8 @@ export function About() {
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
                 </span>
                 <span className="text-[11px] leading-tight text-text-mute">
-                  Currently shipping{" "}
-                  <span className="text-text">LLM Ops</span> at Jio Platforms
+                  Engineering{" "}
+                  <span className="text-text">AI workflows</span> at Jio Platforms Limited
                 </span>
               </motion.div>
 
@@ -135,8 +135,8 @@ export function About() {
                 variants={cardItem}
                 className="mt-3 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.25em] text-text-dim"
               >
-                <span>19.0° N · 73.1° E</span>
-                <span>Panvel, Navi Mumbai</span>
+                <span>Maharashtra</span>
+                <span>Navi Mumbai</span>
               </motion.div>
             </div>
           </div>
@@ -178,12 +178,12 @@ export function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.6, delay: 0.45 }}
-            className="grid grid-cols-3 gap-3 border-y border-border/60 py-6 sm:gap-4"
+            className="grid grid-cols-[1.2fr_.8fr_1fr] gap-3 border-y border-border/60 py-6 sm:gap-4"
           >
             {[
-              { label: "Experience", value: "4+ yrs" },
-              { label: "Users Served", value: "10k+" },
-              { label: "Domains", value: "Fin · GenAI" },
+              { label: "Discipline", value: "Software Systems" },
+              { label: "Degree", value: "M.Tech" },
+              { label: "Institute", value: "BITS Pilani" },
             ].map((stat) => (
               <div key={stat.label}>
                 <div className="font-display text-2xl leading-none sm:text-3xl md:text-4xl">
@@ -211,6 +211,9 @@ export function About() {
             >
               <Download size={14} strokeWidth={2} />
               Download CV
+            </GlowButton>
+            <GlowButton href="/Jayesh-Koli-CV.pdf" target="_blank" variant="outline">
+              Preview CV
             </GlowButton>
             <GlowButton
               href="#experience"

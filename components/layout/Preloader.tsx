@@ -15,8 +15,8 @@ export function Preloader() {
     if (reduced) {
       setCount(100);
       setName("JAYESH KOLI");
-      setTimeout(() => setDone(true), 200);
-      return;
+      const timer = setTimeout(() => setDone(true), 200);
+      return () => clearTimeout(timer);
     }
 
     const target = "JAYESH KOLI";
@@ -24,6 +24,7 @@ export function Preloader() {
     const TOTAL = 1900;
 
     let raf = 0;
+    let exitTimer: ReturnType<typeof setTimeout>;
     const tick = (now: number) => {
       const elapsed = now - start;
       const progress = Math.min(elapsed / TOTAL, 1);
@@ -44,11 +45,14 @@ export function Preloader() {
         raf = requestAnimationFrame(tick);
       } else {
         setName(target);
-        setTimeout(() => setDone(true), 350);
+        exitTimer = setTimeout(() => setDone(true), 350);
       }
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(exitTimer);
+    };
   }, []);
 
   return (

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Award, ArrowUpRight } from "lucide-react";
+import { Award, Check } from "lucide-react";
 import { certifications } from "@/lib/data";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { TextReveal } from "@/components/effects/TextReveal";
@@ -27,7 +27,7 @@ export function Certifications() {
           </h2>
         </div>
 
-        <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2">
           {certifications.map((c, i) => (
             <motion.div
               key={c.title}
@@ -62,10 +62,10 @@ export function Certifications() {
 
                   <div className="mt-8 flex items-center justify-between">
                     <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-text-dim">
-                      verified
+                      {c.date}
                     </span>
                     <span className="grid h-9 w-9 place-items-center rounded-full bg-accent text-bg transition-transform duration-300 group-hover:rotate-45">
-                      <ArrowUpRight size={14} strokeWidth={2} />
+                      <Check size={14} strokeWidth={2} />
                     </span>
                   </div>
 

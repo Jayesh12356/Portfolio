@@ -8,7 +8,7 @@ import {
   useReducedMotion,
   useSpring,
 } from "framer-motion";
-import { Cloud, Database, Server, Sparkles } from "lucide-react";
+import { Cloud, Database, Network, Sparkles } from "lucide-react";
 import { profile, socials } from "@/lib/data";
 import { TextReveal } from "@/components/effects/TextReveal";
 import { TiltCard } from "@/components/effects/TiltCard";
@@ -22,12 +22,12 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-[100svh] overflow-hidden pb-24 pt-32 md:pt-40"
+      className="relative min-h-[100svh] overflow-hidden pb-24 pt-32 md:pb-32 md:pt-40"
     >
       <div className="pointer-events-none absolute inset-0 bg-grid opacity-25" />
       <div className="pointer-events-none absolute left-1/2 top-1/3 h-[60vmin] w-[60vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-radial-glow opacity-70" />
 
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 md:grid-cols-[1.2fr_1fr] md:gap-12 lg:gap-20">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-12 lg:gap-20">
         <div className="flex flex-col gap-8">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -36,7 +36,7 @@ export function Hero() {
             className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] text-text-mute"
           >
             <span className="h-px w-10 bg-accent" />
-            <span>/ Welcome to my World</span>
+            <span>/ Engineering portfolio</span>
           </motion.div>
 
           <h1 className="space-y-1 font-display text-[clamp(3rem,9.5vw,7.5rem)] leading-[0.95] tracking-tight">
@@ -53,10 +53,10 @@ export function Hero() {
               className="block text-accent text-glow"
             />
             <TextReveal
-              text="GenAI · Backend · Governance."
+              text={profile.title}
               by="word"
               delay={PRELOADER_OFFSET + 0.45}
-              className="block text-text-mute"
+              className="block pt-2 text-[0.69em] leading-[1.03] text-text-mute"
             />
           </h1>
 
@@ -77,7 +77,7 @@ export function Hero() {
           >
             <div>
               <div className="mb-3 font-mono text-[10px] uppercase tracking-[0.3em] text-text-mute">
-                / Find with me
+                / Connect
               </div>
               <div className="flex gap-3">
                 {socials.map((s) => (
@@ -98,18 +98,20 @@ export function Hero() {
 
             <div>
               <div className="mb-3 font-mono text-[10px] uppercase tracking-[0.3em] text-text-mute">
-                / Best skill on
+                / Core disciplines
               </div>
               <div className="flex gap-3">
                 {[
                   { label: "GenAI", Icon: Sparkles },
-                  { label: "Backend", Icon: Server },
-                  { label: "Data", Icon: Database },
-                  { label: "Cloud", Icon: Cloud },
+                  { label: "Agent orchestration", Icon: Network },
+                  { label: "Retrieval systems", Icon: Database },
+                  { label: "Backend & cloud", Icon: Cloud },
                 ].map((s) => (
                   <div
                     key={s.label}
                     title={s.label}
+                    role="img"
+                    aria-label={s.label}
                     className="grid h-11 w-11 place-items-center rounded-2xl border border-border bg-panel/60 text-text-mute backdrop-blur"
                   >
                     <s.Icon size={16} strokeWidth={1.6} />
@@ -165,7 +167,7 @@ export function Hero() {
           className="relative mx-auto w-full max-w-md md:max-w-none"
           style={{ perspective: 1000 }}
         >
-          <div className="pointer-events-none absolute inset-0 -z-10 scale-[1.45]">
+          <div className="pointer-events-none absolute inset-0 -z-10 scale-[1.45] [mask-image:radial-gradient(ellipse,black_45%,transparent_72%)]">
             <HeroBlob className="h-full w-full" />
           </div>
 
@@ -177,7 +179,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: PRELOADER_OFFSET + 1.0, duration: 0.6 }}
-            className="absolute -left-4 -top-6 hidden md:block"
+            className="absolute -left-2 -top-14 hidden md:block lg:-left-4"
           >
             <motion.div
               animate={reduce ? undefined : { y: [0, -6, 0] }}
@@ -191,13 +193,13 @@ export function Hero() {
               data-cursor="hover"
             >
               <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent">
-                / Available
+                / Since
               </div>
               <div className="mt-1.5 font-display text-2xl leading-none">
-                {profile.yearsExperience} yrs
+                June 2022
               </div>
               <div className="mt-1 text-xs text-text-mute">
-                shipping production GenAI
+                engineering at Jio
               </div>
             </motion.div>
           </motion.div>
@@ -206,7 +208,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: PRELOADER_OFFSET + 1.15, duration: 0.6 }}
-            className="absolute -bottom-6 -right-4 hidden md:block"
+            className="absolute right-0 top-full mt-3 hidden md:block lg:-right-4"
           >
             <motion.div
               animate={reduce ? undefined : { y: [0, -8, 0] }}
@@ -223,10 +225,10 @@ export function Hero() {
                 / Scale
               </div>
               <div className="mt-1.5 font-display text-2xl leading-none">
-                {profile.usersServed}
+                10,000+
               </div>
               <div className="mt-1 text-xs text-text-mute">
-                employees served at Jio
+                enterprise platform users
               </div>
             </motion.div>
           </motion.div>
@@ -310,10 +312,10 @@ function PortraitCard() {
       <div className="absolute bottom-4 left-4 right-4 z-30 flex items-end justify-between">
         <div>
           <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent">
-            / Now playing
+            / Current focus
           </div>
           <div className="mt-1 font-display text-lg leading-none">
-            Building LLM Ops
+            Enterprise agents
           </div>
         </div>
         <div className="grid h-10 w-10 place-items-center rounded-full border border-accent/40 bg-accent/10 text-accent">
@@ -362,7 +364,7 @@ function PortraitFallback() {
       </svg>
       <div className="absolute bottom-16 left-0 right-0 text-center">
         <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-text-dim">
-          / drop your photo at <span className="text-accent">public/me.jpg</span>
+          Jayesh Koli
         </div>
       </div>
     </div>

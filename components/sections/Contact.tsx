@@ -56,11 +56,15 @@ type Pill = (typeof contactPills)[number];
 function ContactPill({ pill, index }: { pill: Pill; index: number }) {
   const [copied, setCopied] = useState(false);
 
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(copyTimer.current), []);
+  const Link = pill.href ? "a" : "div";
   const onCopy = async () => {
     try {
-      await navigator.clipboard.writeText(pill.value);
+      await navigator.clipboard.writeText(pill.href?.startsWith("http") ? pill.href : pill.value);
       setCopied(true);
-      setTimeout(() => setCopied(false), 1400);
+      clearTimeout(copyTimer.current);
+      copyTimer.current = setTimeout(() => setCopied(false), 1400);
     } catch {
       // ignore
     }
@@ -75,9 +79,9 @@ function ContactPill({ pill, index }: { pill: Pill; index: number }) {
       whileHover={{ x: 6 }}
       className="group relative flex items-center justify-between gap-4 rounded-2xl border border-border bg-panel/60 p-5 backdrop-blur transition-colors duration-300 hover:border-accent/50"
     >
-      <a
+      <Link
         href={pill.href}
-        target={pill.href.startsWith("http") ? "_blank" : undefined}
+        target={pill.href?.startsWith("http") ? "_blank" : undefined}
         rel="noreferrer noopener"
         data-cursor="hover"
         className="flex flex-1 items-center gap-4"
@@ -91,7 +95,7 @@ function ContactPill({ pill, index }: { pill: Pill; index: number }) {
           </div>
           <div className="truncate text-sm text-text">{pill.value}</div>
         </div>
-      </a>
+      </Link>
       <button
         type="button"
         onClick={onCopy}
@@ -262,12 +266,8 @@ function ContactForm() {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-        <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-text-mute">
-          / Avg reply within 24h
-        </span>
         <GlowButton
           type="submit"
-          onClick={submit}
           disabled={isPending || status === "success"}
           ariaBusy={isPending}
           magnetic={!isPending && status !== "success"}
@@ -290,7 +290,7 @@ function ContactForm() {
           >
             <Check size={16} className="mt-0.5 shrink-0" />
             <span>
-              Message received — I&apos;ll reply within 24h. Thanks for
+              Message received. Thanks for
               reaching out.
             </span>
           </motion.div>

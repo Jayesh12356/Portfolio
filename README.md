@@ -5,8 +5,7 @@ agency site. Built on Next.js 15 + TypeScript + Tailwind v4, with a maximum-impa
 motion stack: Framer Motion, GSAP + ScrollTrigger, Lenis smooth scroll, and a
 custom GLSL shader blob via React Three Fiber.
 
-The content is sourced from [`cv.md`](cv.md) and centralized in
-[`lib/data.ts`](lib/data.ts) — edit one file and the whole site updates.
+Portfolio content lives in [lib/data.ts](lib/data.ts). The résumé download serves the owner-supplied PDF.
 
 ---
 
@@ -23,7 +22,7 @@ The content is sourced from [`cv.md`](cv.md) and centralized in
 | Icons            | lucide-react                                                       |
 | Fonts            | Anton (display), Geist Sans (UI), JetBrains Mono (mono)            |
 | Email            | Resend SDK + Next.js Server Action + Zod validation                |
-| PDF CV           | pdfkit (build-time, single-page generated artifact)                |
+| PDF CV           | Owner-supplied PDF served as a static asset                |
 
 ## Run it
 
@@ -32,7 +31,7 @@ npm install
 npm run dev          # http://localhost:3000
 npm run build        # production build
 npm run start        # serve the build
-npm run build:cv     # regenerate public/Jayesh-Koli-CV.pdf from the script
+npm run build:cv     # copy the official root PDF to the public download URL
 ```
 
 ## Project map
@@ -67,22 +66,22 @@ components/
     Hero.tsx           # name, blob, portrait tilt card, find/skills rows
     About.tsx          # who I am, stats strip, download CV
     Marquee.tsx        # infinite skills tape (GSAP)
-    Expertise.tsx      # 4 stat blocks, count-up + fill bars
+    Expertise.tsx      # animated engineering domain cards
     Experience.tsx     # sticky company panel + scrolling metric cards
-    Projects.tsx       # 2 stacked sticky cards + abstract visuals
+    Projects.tsx       # five expandable cards with project-specific visuals
     Education.tsx      # zig-zag vertical timeline
-    Certifications.tsx # 3 tilt-on-hover badge cards
+    Certifications.tsx # tilt-on-hover badge cards
     Contact.tsx        # pills + real form (server action + Resend)
 lib/
-  data.ts          # ALL content sourced from cv.md - edit here
+  data.ts          # public professional content
   utils.ts         # cn(), clamp(), lerp()
 scripts/
-  generate-cv-pdf.mjs  # node script that produces the single-page PDF
+  generate-cv-pdf.mjs  # copies the official PDF byte for byte
   process-portrait.mjs # one-off image preprocessor for /public/me.jpg
 public/
-  Jayesh-Koli-CV.pdf   # GENERATED — served by the Download CV button
+  Jayesh-Koli-CV.pdf   # served by the résumé preview and download links
   me.jpg               # OPTIONAL — your portrait (see below)
-cv.md                  # source of truth for site content + PDF input
+cv.md                  # historical résumé copy
 .env.example           # RESEND_API_KEY template
 ```
 
@@ -105,30 +104,10 @@ If you want a different filename, update the `src` in
 
 ### 2. Update CV content
 
-All copy is in [`lib/data.ts`](lib/data.ts). Sections:
-
-- `profile` — name, title, intro, contact, experience years, users served
-- `socials`, `contactPills` — links + icons
-- `expertise` — the 4 stat blocks (title, percent, blurb, detail)
-- `skillTape` — the infinite marquee items
-- `experience` — work history + bulleted impact metrics
-- `projects` — featured work (title, tagline, bullets, stack)
-- `education`, `certifications`
-- `navLinks` — top-nav items
-
-Then update [`cv.md`](cv.md) so the source of truth and the site stay in sync.
-The Download CV button serves the generated **single-page PDF** at
-`public/Jayesh-Koli-CV.pdf`. After editing `cv.md`, regenerate the PDF with:
-
-```bash
-npm run build:cv
-```
-
-The generator is [`scripts/generate-cv-pdf.mjs`](scripts/generate-cv-pdf.mjs).
-It uses pdfkit + built-in Helvetica (no font files), renders one tall page
-(8.5" × 23.3"), uses the same crimson accent (`#FF2E63`) as the site, and
-walks every section in order: header → summary → capabilities → 9-category
-skills → experience → projects → education → certifications.
+Update professional copy in [lib/data.ts](lib/data.ts). Keep private source notes outside `public/`.
+The preview and download use `public/Jayesh-Koli-CV.pdf`. After replacing
+`Jayesh_Koli_GenAI_Engineer.pdf` at the repository root, run `npm run build:cv`
+to copy it to that public path. The sync preserves the original PDF bytes.
 
 ### 3. Tweak the look
 

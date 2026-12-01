@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { gsap } from "gsap";
 import { Briefcase, MapPin } from "lucide-react";
-import { experience } from "@/lib/data";
+import { roles, impact } from "@/lib/data";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { TextReveal } from "@/components/effects/TextReveal";
 
@@ -12,16 +12,16 @@ export function Experience() {
   return (
     <section
       id="experience"
-      className="relative overflow-hidden border-t border-border/40 py-32"
+      className="relative overflow-clip border-t border-border/40 py-32"
     >
       <div className="pointer-events-none absolute inset-x-0 top-1/2 -z-10 h-[60vh] -translate-y-1/2 bg-radial-glow opacity-50" />
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex flex-col gap-6">
           <SectionLabel>Experience</SectionLabel>
           <h2 className="font-display text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.95] tracking-tight">
-            <TextReveal text="Where I've" by="word" className="block" />
+            <TextReveal text="From backend" by="word" className="block" />
             <TextReveal
-              text="Built At Scale."
+              text="to enterprise AI."
               by="word"
               delay={0.15}
               className="block text-text-mute"
@@ -29,64 +29,59 @@ export function Experience() {
           </h2>
         </div>
 
-        {experience.map((job) => (
-          <div
-            key={job.company}
-            className="mt-16 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16"
-          >
-            <div className="self-start lg:sticky lg:top-32">
-              <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                className="rounded-3xl border border-border bg-panel/60 p-8 backdrop-blur"
-              >
-                <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.3em] text-accent">
-                  <Briefcase size={14} strokeWidth={1.6} />
-                  <span>/ Current</span>
-                </div>
+        <div
+          className="mt-16 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16"
+        >
+          <div className="self-start lg:sticky lg:top-32">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className="rounded-3xl border border-border bg-panel/60 p-8 backdrop-blur"
+            >
+              <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.3em] text-accent">
+                <Briefcase size={14} strokeWidth={1.6} />
+                <span>/ Jun 2022 – Present</span>
+              </div>
 
-                <div className="mt-6 font-display text-[clamp(2rem,4vw,3.5rem)] leading-[0.95] tracking-tight">
-                  Jio Platforms
-                  <br />
-                  <span className="text-text-mute">Limited.</span>
-                </div>
+              <div className="mt-6 font-display text-[clamp(2rem,4vw,3.5rem)] leading-[0.95] tracking-tight">
+                Jio Platforms
+                <br />
+                <span className="text-text-mute">Limited</span>
+              </div>
 
-                <div className="mt-4 flex items-center gap-2 text-sm text-text-mute">
-                  <MapPin size={14} strokeWidth={1.5} />
-                  <span>{job.location}</span>
-                </div>
+              <div className="mt-4 flex items-center gap-2 text-sm text-text-mute">
+                <MapPin size={14} strokeWidth={1.5} />
+                <span>Navi Mumbai, India</span>
+              </div>
 
-                <div className="mt-6 border-t border-border pt-6">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-text-mute">
-                    / Role
-                  </div>
-                  <div className="mt-2 text-sm text-text">{job.role}</div>
-                </div>
-
-                <div className="mt-4">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-text-mute">
-                    / Period
-                  </div>
-                  <div className="mt-2 text-sm text-text">{job.period}</div>
-                </div>
-              </motion.div>
-            </div>
-
-            <div className="flex flex-col gap-6">
-              {job.bullets.map((b, i) => (
-                <BulletCard key={i} bullet={b} index={i} />
-              ))}
-            </div>
+              <ol className="mt-6 space-y-5 border-t border-border pt-6">
+                {roles.map((role) => (
+                  <li key={role.title} className="border-l border-accent/50 pl-4">
+                    <div className="font-mono text-xs text-accent">{role.period}</div>
+                    <h3 className="mt-2 font-display text-xl">{role.title}</h3>
+                    <p className="mt-1 text-sm text-text">{role.domain}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-text-mute">{role.summary}</p>
+                  </li>
+                ))}
+              </ol>
+            </motion.div>
           </div>
-        ))}
+
+          <div className="flex flex-col gap-6">
+            <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-text-mute">Selected enterprise outcomes</h3>
+            {impact.map((b, i) => (
+              <BulletCard key={i} bullet={b} index={i} />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 
-type Bullet = (typeof experience)[number]["bullets"][number];
+type Bullet = (typeof impact)[number];
 
 function MetricCountUp({
   value,

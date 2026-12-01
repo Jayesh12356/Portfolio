@@ -9,7 +9,7 @@
   --color-border-soft: #1f1f23;
   --color-text: #f5f5f5;
   --color-text-mute: #9a9a9f;
-  --color-text-dim: #6b6b70;
+  --color-text-dim: #939398;
   --color-accent: #ff2e63;
   --color-accent-soft: #ff5c83;
   --color-accent-deep: #c4194a;
@@ -162,4 +162,16 @@ html.lenis body {
 /* Anchor scroll offset for sticky nav */
 section[id] {
   scroll-margin-top: 80px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-soft);
+  outline-offset: 4px;
+}
+
+/* Keep tall or expanded project details in normal reading order. */
+@media (min-width: 1024px) and (min-height: 820px) {
+  .project-list:not(:has([aria-expanded="true"])) .project-card {
+    position: sticky;
+  }
 }

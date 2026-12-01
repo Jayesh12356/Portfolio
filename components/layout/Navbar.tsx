@@ -66,7 +66,7 @@ export function Navbar() {
           </span>
         </a>
 
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -91,7 +91,7 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <GlowButton href="#contact" size="sm">
             Hire Me
           </GlowButton>
@@ -99,8 +99,10 @@ export function Navbar() {
 
         <button
           aria-label="Toggle menu"
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
           onClick={() => setOpen(!open)}
-          className="grid h-10 w-10 place-items-center rounded-full border border-border bg-panel/60 text-text md:hidden"
+          className="grid h-10 w-10 place-items-center rounded-full border border-border bg-panel/60 text-text lg:hidden"
           data-cursor="hover"
         >
           {open ? <X size={18} /> : <Menu size={18} />}
@@ -109,9 +111,11 @@ export function Navbar() {
 
       {/* Mobile menu */}
       <motion.div
+        id="mobile-navigation"
+        inert={!open}
         initial={false}
         animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
-        className="overflow-hidden border-t border-border/60 bg-bg/95 backdrop-blur-xl md:hidden"
+        className="overflow-hidden border-t border-border/60 bg-bg/95 backdrop-blur-xl lg:hidden"
       >
         <nav className="flex flex-col gap-1 px-6 py-4">
           {navLinks.map((link) => (
@@ -124,7 +128,7 @@ export function Navbar() {
               {link.label}
             </a>
           ))}
-          <div className="mt-2">
+          <div className="mt-2" onClick={() => setOpen(false)}>
             <GlowButton href="#contact" size="sm">
               Hire Me
             </GlowButton>

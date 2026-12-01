@@ -1,9 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { motion, useInView } from "framer-motion";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { motion } from "framer-motion";
 import { expertise } from "@/lib/data";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { TextReveal } from "@/components/effects/TextReveal";
@@ -18,25 +15,19 @@ export function Expertise() {
           <div className="flex flex-col gap-6">
             <SectionLabel>Expertise</SectionLabel>
             <h2 className="font-display text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.95] tracking-tight">
-              <TextReveal text="My Experience" by="word" className="block" />
+              <TextReveal text="Engineering" by="word" className="block" />
               <TextReveal
-                text="And Expertise With"
+                text="expertise."
                 by="word"
                 delay={0.1}
                 className="block"
-              />
-              <TextReveal
-                text="Tools Used Through Out My Career."
-                by="word"
-                delay={0.25}
-                className="block text-text-mute"
               />
             </h2>
           </div>
         </div>
 
         <div
-          className="mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border md:grid-cols-2 lg:grid-cols-4"
+          className="mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border md:grid-cols-2 lg:grid-cols-3"
           style={{ perspective: 1200 }}
         >
           {expertise.map((item, i) => (
@@ -51,69 +42,39 @@ export function Expertise() {
 type Item = (typeof expertise)[number];
 
 function ExpertiseCard({ item, index }: { item: Item; index: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const numRef = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.5 });
-
-  useEffect(() => {
-    if (!inView || !numRef.current) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const obj = { v: 0 };
-    const tween = gsap.to(obj, {
-      v: item.percent,
-      duration: reduced ? 0 : 1.6,
-      ease: "power3.out",
-      delay: index * 0.08,
-      onUpdate: () => {
-        if (numRef.current) numRef.current.textContent = String(Math.round(obj.v));
-      },
-    });
-    return () => {
-      tween.kill();
-      ScrollTrigger.refresh();
-    };
-  }, [inView, item.percent, index]);
-
   const isAccent = index === 0;
 
   return (
     <TiltCard intensity={4} className="h-full">
       <motion.div
-        ref={ref}
         initial={{ opacity: 0, y: 32 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.7, delay: index * 0.08 }}
         className={cn(
-          "group relative flex h-full flex-col justify-between gap-10 bg-panel p-8 transition-all duration-500 md:p-10",
+          "group relative flex h-full flex-col justify-between gap-7 bg-panel p-6 transition-all duration-500 md:p-7",
           "hover:bg-panel-2 hover:shadow-[inset_0_0_0_1px_rgba(255,46,99,0.15),0_0_42px_rgba(255,46,99,0.18)]",
         )}
         data-cursor="hover"
       >
         <div className="flex items-start justify-between font-mono text-[10px] uppercase tracking-[0.25em] text-text-mute">
           <span>{item.title}</span>
-          <span className="text-accent">{item.index}</span>
+          <span className="text-accent">/{String(index + 1).padStart(2, "0")}</span>
         </div>
 
         <div className="flex flex-col gap-2">
-          <div className="text-xs text-text-mute">{item.blurb}</div>
-          <div className="text-sm text-text-dim">{item.detail}</div>
+          <h3 className="font-display text-[clamp(2.2rem,3.4vw,3rem)] leading-tight transition-colors group-hover:text-accent">
+            {item.focus}
+          </h3>
+          <p className="text-sm leading-relaxed text-text-mute">{item.detail}</p>
         </div>
 
         <div>
-          <div className="flex items-baseline gap-2">
-            <span
-              ref={numRef}
-              className="font-display text-[clamp(4rem,11vw,7rem)] leading-none tracking-tight transition-colors duration-500 group-hover:text-accent"
-            >
-              0
-            </span>
-            <span className="font-display text-3xl text-text-mute">%</span>
-          </div>
+          <p className="font-mono text-xs text-text-mute">{item.blurb}</p>
           <div className="relative mt-4 h-1 w-full overflow-hidden rounded-full bg-border">
             <motion.div
               initial={{ width: 0 }}
-              whileInView={{ width: `${item.percent}%` }}
+              whileInView={{ width: "100%" }}
               viewport={{ once: true, amount: 0.5 }}
               transition={{
                 duration: 1.4,

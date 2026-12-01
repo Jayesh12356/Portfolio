@@ -1,431 +1,228 @@
-import {
-  Github,
-  Linkedin,
-  Mail,
-  Phone,
-  MapPin,
-  type LucideIcon,
-} from "lucide-react";
+import { Github, Linkedin, Mail, MapPin } from "lucide-react";
 
 export const profile = {
   name: "Jayesh Koli",
-  firstName: "Jayesh",
-  lastName: "Koli",
-  title: "Enterprise GenAI Engineer",
-  subtitle: "Backend Systems & AI Governance",
-  location: "Panvel, Navi Mumbai, India",
+  title: "Enterprise AI & GenAI Engineer",
+  location: "Navi Mumbai, Maharashtra, India",
   email: "jkoli6704@gmail.com",
-  phone: "+91 93724 68778",
-  linkedin: "https://linkedin.com/in/jayesh-koli-042357227",
+  linkedin: "https://www.linkedin.com/in/jayesh-koli-042357227/",
   github: "https://github.com/Jayesh12356",
-  yearsExperience: "4+",
-  usersServed: "10,000+",
-  hourlyTagline: "Designing production-grade LLM systems for regulated enterprise.",
-  intro:
-    "I architect production GenAI systems at the intersection of finance, compliance, and reliability — fusing deterministic backend engineering with LLM-assisted decision flows.",
+  intro: "At Jio Platforms Limited, I build agents that work with enterprise tools and document assistants that answer from material an employee is allowed to see.",
   about: [
-    "Enterprise GenAI Engineer with 4+ years designing and deploying production-grade LLM systems for regulated enterprise workflows. I build AI-assisted finance and compliance systems with human-in-the-loop controls, auditability, and cost-aware architecture — all backed by a strong cloud and backend foundation.",
-    "Currently at Jio Platforms (Reliance) shipping LLM-assisted financial decision workflows with deterministic fallbacks, RAG over policy documents with role-based access, and a centralized LLM evaluation/governance framework with prompt versioning, drift detection, hallucination guards, and rollback.",
-    "Deep focus on retrieval quality (hybrid search + reranking), structured LLM I/O (JSON mode, Pydantic), trace-level observability (LangSmith / Langfuse-style), and semantic-cache-driven cost control.",
+    "I joined Jio in June 2022 building backend services for finance and procurement. Working with approval rules, permissions and asynchronous events shaped how I design AI systems today.",
+    "My work now spans agent orchestration, retrieval and AI-assisted development. I pay particular attention to what a model can access, how to validate its actions and when a person should review a result.",
+    "I completed my M.Tech in Software Systems at BITS Pilani alongside this work. I’m now exploring how vision-language models can describe events across video frames.",
   ],
 };
 
-export type SocialLink = {
-  label: string;
-  href: string;
-  icon: LucideIcon;
-};
-
-export const socials: SocialLink[] = [
-  { label: "GitHub", href: profile.github, icon: Github },
-  { label: "LinkedIn", href: profile.linkedin, icon: Linkedin },
-  { label: "Email", href: `mailto:${profile.email}`, icon: Mail },
+export const socials = [
+  { label: "GitHub", value: "Jayesh12356", href: profile.github, icon: Github },
+  { label: "LinkedIn", value: profile.name, href: profile.linkedin, icon: Linkedin },
+  { label: "Email", value: profile.email, href: `mailto:${profile.email}`, icon: Mail },
 ];
 
 export const contactPills = [
-  { label: "Email", value: profile.email, href: `mailto:${profile.email}`, icon: Mail },
-  { label: "Phone", value: profile.phone, href: `tel:${profile.phone.replace(/\s/g, "")}`, icon: Phone },
-  { label: "GitHub", value: "Jayesh12356", href: profile.github, icon: Github },
-  { label: "LinkedIn", value: "jayesh-koli", href: profile.linkedin, icon: Linkedin },
-  { label: "Location", value: "Panvel, Navi Mumbai", href: "#", icon: MapPin },
+  ...socials,
+  { label: "Location", value: profile.location, icon: MapPin, href: undefined },
 ];
 
-/**
- * The 4 expertise stat blocks (Image-2 inspired).
- * Percentages reflect self-rated proficiency depth from the CV skills section.
- */
 export const expertise = [
   {
-    index: "/01",
-    title: "Backend & Systems",
-    percent: 95,
-    blurb: "Python, Node.js, FastAPI",
-    detail:
-      "Event-driven services, microservices, REST APIs powering 10k+ user platforms.",
+    title: "LLMs & retrieval",
+    focus: "Grounding",
+    blurb: "Embeddings · Vector search · RAG",
+    detail: "Select evidence within a reader’s access scope and carry useful context into follow-up questions.",
   },
   {
-    index: "/02",
-    title: "GenAI & RAG",
-    percent: 90,
-    blurb: "LLMs · RAG · Governance",
-    detail:
-      "Production LLM systems with prompt versioning, drift detection, and rollback.",
+    title: "Agentic AI & MCP",
+    focus: "Tool use",
+    blurb: "Python · OpenAI SDK · MCP",
+    detail: "Use a Python orchestrator to choose tools, maintain conversation state and validate actions against an employee’s permissions.",
   },
   {
-    index: "/03",
-    title: "Data & Cloud",
-    percent: 80,
-    blurb: "PostgreSQL · pgvector · Redis",
-    detail:
-      "Relational, vector, and event stores tuned for low-latency retrieval at scale.",
+    title: "Developer automation",
+    focus: "Validation",
+    blurb: "Claude Code · n8n · Playwright",
+    detail: "Carry requirements and repository context into a code change. Use automated test feedback to guide the next revision.",
   },
   {
-    index: "/04",
-    title: "Frontend",
-    percent: 85,
-    blurb: "React · Next.js · Tailwind",
-    detail:
-      "Building fast, accessible internal dashboards and approval consoles.",
+    title: "Backend & cloud",
+    focus: "Systems",
+    blurb: "FastAPI · RabbitMQ · Docker",
+    detail: "Design APIs, event-driven services and cloud-native applications with clear boundaries for data and access.",
+  },
+  {
+    title: "AI governance",
+    focus: "Review",
+    blurb: "Evaluation · RBAC · Audit trails",
+    detail: "Check answers against test cases and business rules. Route uncertain decisions to a person for review.",
+  },
+  {
+    title: "Vision & multimodal AI",
+    focus: "Perception",
+    blurb: "Personal exploration · Video analytics",
+    detail: "Exploring how a vision-language model can describe activity over a sequence of frames, especially when the scene changes or objects overlap.",
   },
 ];
 
 export const skillTape = [
-  "Python",
-  "Node.js",
-  "FastAPI",
-  "RAG",
-  "Hybrid Retrieval",
-  "Reranking",
-  "LangChain",
-  "LangGraph",
-  "LlamaIndex",
-  "Function Calling",
-  "Structured Outputs",
-  "SSE Streaming",
-  "LLM-as-a-Judge",
-  "Guardrails",
-  "LLM Governance",
-  "Prompt Versioning",
-  "Embeddings",
-  "pgvector",
-  "PostgreSQL",
-  "Kafka",
-  "RabbitMQ",
-  "Next.js",
-  "React",
-  "Redis",
-  "OpenAPI",
-  "Microservices",
-  "RBAC",
-  "SAP Integrations",
-  "Tailwind CSS",
+  "Agentic AI", "Python", "RAG", "MCP", "Claude Code", "OpenAI SDK", "n8n",
+  "FastAPI", "RabbitMQ", "PostgreSQL", "Docker", "LLM Evaluation",
 ];
 
 export const skillTapeSecondary = [
-  "Human-in-the-Loop",
-  "Drift Detection",
-  "Hallucination Guards",
-  "Confidence Routing",
-  "Token Budgeting",
-  "Semantic Cache",
-  "PII Redaction",
-  "Jailbreak Defense",
-  "Trace Logging",
-  "JSON Mode",
-  "Pydantic Schemas",
-  "Cohere Rerank",
-  "BGE Rerankers",
-  "HyDE",
-  "Query Rewriting",
-  "Recursive Chunking",
-  "Semantic Chunking",
-  "Pinecone",
-  "Qdrant",
-  "Weaviate",
-  "FAISS",
-  "Audit Logging",
-  "Cost Monitoring",
-  "Event-Driven",
-  "Centralized Evaluation",
-  "Rollback Capability",
-  "Async Workflows",
-  "Approval Consoles",
-  "Real-time Dashboards",
-  "Secure API Design",
-  "Performance Optimization",
-  "Role-based Retrieval",
-  "Metadata Filtering",
-  "Behavioral Monitoring",
+  "Tool Calling", "Context Management", "Vector Search", "Metadata Filtering",
+  "Role-Based Access", "Human Review", "Playwright", "Azure DevOps", "Redis",
+  "Event-Driven Services", "Node.js", "SAP Integration", "Cloud Architecture",
 ];
 
-export const skillCategories = [
+export const roles = [
   {
-    title: "GenAI & LLM Engineering",
-    items: [
-      "LLMs (OpenAI GPT-4 / 4o, Anthropic Claude)",
-      "Embeddings (text-embedding-3, BGE)",
-      "Prompt Engineering (Few-shot, CoT, ReAct)",
-      "Function Calling / Tool Use",
-      "Structured Outputs (JSON Mode, Pydantic)",
-      "Streaming Responses (SSE)",
-      "Human-in-the-Loop Workflows",
-    ],
+    title: "Software Developer Engineer II",
+    domain: "Enterprise AI & GenAI",
+    period: "Jul 2023 – Present",
+    summary: "Building Python agents, role-aware retrieval and developer automation, with evaluation and access controls across workflows.",
   },
   {
-    title: "RAG & Retrieval",
-    items: [
-      "Retrieval-Augmented Generation",
-      "Hybrid Search (BM25 + Vector)",
-      "Reranking (Cohere Rerank, BGE)",
-      "Query Rewriting / HyDE",
-      "Chunking (Recursive, Semantic, Sliding)",
-      "Metadata Filtering",
-      "Role-based Retrieval",
-      "Semantic Caching",
-    ],
-  },
-  {
-    title: "LLM Ops & Governance",
-    items: [
-      "Prompt & Configuration Versioning",
-      "Offline Regression Suites",
-      "LLM-as-a-Judge Evaluation",
-      "Drift & Hallucination Detection",
-      "Trace-level Observability (LangSmith / Langfuse-style)",
-      "Token & Cost Budgeting",
-      "Rate Limiting",
-      "Audit Logging",
-      "Rollback Strategies",
-      "Guardrails (Guardrails.ai, NeMo Guardrails)",
-      "PII Redaction · Jailbreak Defense",
-    ],
-  },
-  {
-    title: "Frameworks & Orchestration",
-    items: [
-      "LangChain",
-      "LlamaIndex",
-      "LangGraph",
-      "OpenAI SDK",
-      "Anthropic SDK",
-    ],
-  },
-  {
-    title: "Backend & Systems",
-    items: [
-      "Python",
-      "Node.js",
-      "FastAPI",
-      "Express.js",
-      "REST APIs",
-      "OpenAPI / Swagger",
-      "Async / Event-Driven (Kafka, RabbitMQ)",
-      "Microservices",
-      "Secure API Design",
-    ],
-  },
-  {
-    title: "Data & Storage",
-    items: [
-      "PostgreSQL",
-      "MongoDB",
-      "MariaDB",
-      "Oracle",
-      "Redis",
-      "pgvector",
-      "FAISS",
-      "Pinecone",
-      "Qdrant",
-      "Weaviate",
-    ],
-  },
-  {
-    title: "Frontend",
-    items: [
-      "JavaScript",
-      "TypeScript",
-      "React.js",
-      "Next.js",
-      "Redux",
-      "Tailwind CSS",
-    ],
-  },
-  {
-    title: "Enterprise Platforms",
-    items: [
-      "SAP Integrations",
-      "Frappe Framework",
-      "RBAC & Access Control",
-      "Compliance Workflows",
-    ],
-  },
-  {
-    title: "Engineering Practices",
-    items: [
-      "Git",
-      "Agile",
-      "CI/CD",
-      "Performance Optimization",
-      "Audit Logging",
-      "Cost Monitoring",
-      "Reliability-first Design",
-    ],
+    title: "Software Developer Engineer I",
+    domain: "Backend Engineering",
+    period: "Jun 2022 – Jun 2023",
+    summary: "Built Node.js, Express and Frappe/Python services for internal applications, including asynchronous notifications and secure REST APIs.",
   },
 ];
 
-export type WorkExperience = {
-  company: string;
-  location: string;
-  role: string;
-  period: string;
-  bullets: { metric?: string; metricLabel?: string; text: string }[];
-};
-
-export const experience: WorkExperience[] = [
+// These outcomes relate to enterprise platforms across the Jio tenure.
+export const impact = [
   {
-    company: "Jio Platforms Limited",
-    location: "Reliance Corporate Park, Navi Mumbai",
-    role: "Software Engineer — Enterprise Backend & GenAI Systems",
-    period: "Jun 2022 — Present",
-    bullets: [
-      {
-        metric: "30%",
-        metricLabel: "faster",
-        text: "Designed and deployed enterprise-grade backend systems for finance, procurement, and corporate services workflows, improving response times through architectural and performance optimizations.",
-      },
-      {
-        metric: "25%",
-        metricLabel: "efficiency",
-        text: "Built automated financial decision workflows integrating ML-assisted classification with deterministic validation rules and SAP-based approval systems — auditable, human-in-the-loop processing for compliance-sensitive expense proposals.",
-      },
-      {
-        metric: "20%",
-        metricLabel: "shorter cycles",
-        text: "Architected a scalable financial management platform that reduced procurement cycle times, with extensibility for future commercialization and strict data integrity guarantees.",
-      },
-      {
-        metric: "35%",
-        metricLabel: "lower latency",
-        text: "Developed event-driven services using RabbitMQ and Node.js to power real-time dashboards and notifications, improving information delivery while maintaining system reliability.",
-      },
-      {
-        metric: "2",
-        metricLabel: "GenAI systems shipped",
-        text: "Shipped production GenAI surfaces — a RAG-grounded policy assistant and a centralized LLM Ops platform — to internal users, integrating prompt versioning, hallucination guards, and trace-level observability into the standard enterprise release lifecycle.",
-      },
-      {
-        metric: "10k+",
-        metricLabel: "employees",
-        text: "Implemented RBAC across internal platforms enforcing strict data boundaries, and collaborated cross-functionally to deliver secure, scalable systems used company-wide.",
-      },
-    ],
+    metric: "30%",
+    metricLabel: "Response times",
+    text: "Improved system response times through backend architecture and performance optimizations.",
+  },
+  {
+    metric: "25%",
+    metricLabel: "Workflow efficiency",
+    text: "Improved efficiency for non-purchase-order finance requests by combining ML-assisted classification, deterministic rules, SAP approvals and human oversight.",
+  },
+  {
+    metric: "20%",
+    metricLabel: "Procurement cycles",
+    text: "Reduced procurement cycle times through work on an enterprise financial management platform.",
+  },
+  {
+    metric: "35%",
+    metricLabel: "Delivery latency",
+    text: "Improved information delivery latency with RabbitMQ and Node.js services for dashboards and notifications.",
   },
 ];
 
 export type Project = {
+  id: "sdk" | "teams" | "rag" | "vision" | "governance";
   index: string;
   title: string;
   tagline: string;
+  status: string;
+  summary: string;
   bullets: string[];
   stack: string[];
 };
 
 export const projects: Project[] = [
   {
+    id: "sdk",
     index: "01",
-    title: "Enterprise Financial Policy Assistant",
-    tagline: "GenAI · RAG · Human-in-the-Loop",
+    title: "AI Development SDK",
+    tagline: "Agentic software engineering",
+    status: "Enterprise project",
+    summary: "Turns a functional requirement into a planned code change that can be tested and reviewed in Git.",
     bullets: [
-      "Designed an LLM-assisted financial analysis system grounded in internal policy documents using RAG, constraining responses to approved enterprise knowledge.",
-      "Implemented role-based document retrieval, metadata filtering, and structured prompt templates to prevent unauthorized access and reduce hallucinations.",
-      "Improved retrieval quality with hybrid search (BM25 + dense vectors over pgvector) and a reranking stage; tuned recursive + semantic chunking to keep grounding tight on adversarial finance queries.",
-      "Streamed structured JSON outputs (Pydantic-validated) directly into the approval console via SSE, with token-level streaming for sub-second perceived latency on long answers.",
-      "Introduced confidence-based routing and human-in-the-loop approval flows with full audit trails of prompts, retrieved context, model outputs, and decisions.",
-      "Evaluated reliability through curated test cases and production feedback, monitoring correctness, latency, and token usage to optimize cost-performance.",
+      "Repository context and engineering standards guide planning and generation in Cursor and Claude Code.",
+      "MCP tools, n8n and Azure DevOps connect the development stages. Playwright test failures feed back into refinement before changes reach review.",
     ],
-    stack: [
-      "Python",
-      "FastAPI",
-      "pgvector",
-      "OpenAI",
-      "Cohere Rerank",
-      "Pydantic",
-      "PostgreSQL",
-      "RBAC",
-    ],
+    stack: ["Python", "Claude Code", "MCP", "n8n", "Playwright", "Azure DevOps"],
   },
   {
+    id: "teams",
     index: "02",
-    title: "LLM Evaluation, Monitoring & Governance",
-    tagline: "Centralized LLM Ops Framework",
+    title: "TeamsMind",
+    tagline: "Enterprise agents & MCP",
+    status: "Enterprise project",
+    summary: "Gives employees one conversational interface to request information and take action across connected business applications.",
     bullets: [
-      "Built a centralized framework for testing, monitoring, and governing LLM behavior across enterprise applications.",
-      "Implemented prompt and configuration versioning, treating GenAI behavior as code with traceable changes and rollback capability.",
-      "Designed automated response-quality scoring pipelines using LLM-as-a-Judge rubrics (correctness, faithfulness, policy compliance) plus heuristic checks to detect hallucinations, retrieval failures, and drift.",
-      "Instrumented end-to-end trace logging across prompt → retrieval → generation → output (LangSmith / Langfuse-style spans) for post-hoc replay and root-cause analysis on failed runs.",
-      "Monitored latency, token usage, and error rates with semantic caching and per-tenant budgets to enforce cost and reliability budgets for production GenAI systems.",
+      "A custom orchestrator in plain Python uses the OpenAI SDK to interpret intent, track state, select a tool and return its result in context.",
+      "MCP exposes APIs and database operations as tools. Authentication, authorization and input validation constrain each action as applications are onboarded.",
     ],
-    stack: [
-      "Python",
-      "FastAPI",
-      "PostgreSQL",
-      "Redis",
-      "Langfuse",
-      "OpenAPI",
-      "CI/CD",
+    stack: ["Python", "OpenAI SDK", "MCP", "REST APIs", "RBAC"],
+  },
+  {
+    id: "rag",
+    index: "03",
+    title: "Contract & Financial Document Intelligence",
+    tagline: "GenAI & RAG",
+    status: "Enterprise project",
+    summary: "Helps employees find and understand contract terms and financial guidance in documents they have permission to read.",
+    bullets: [
+      "Chunks and embeddings index the documents. Summaries, metadata and role or personal sharing permissions narrow the search before the model sees any evidence.",
+      "Query rephrasing and cached conversational context let follow-up questions reuse relevant material, limiting repeated retrieval and token use.",
     ],
+    stack: ["Python", "RAG", "Embeddings", "Vector search", "RBAC"],
+  },
+  {
+    id: "vision",
+    index: "04",
+    title: "Vision Intelligence",
+    tagline: "Multimodal AI & video analytics",
+    status: "Personal exploration",
+    summary: "I’m exploring how to turn a sequence of video frames into a searchable description of an event.",
+    bullets: [
+      "The proposed pipeline pairs detection and tracking with vision-language models that describe a scene in its temporal context.",
+      "Planned experiments examine what happens to descriptions under occlusion and poor lighting, and how much latency a real-time pipeline can tolerate.",
+    ],
+    stack: ["Computer vision", "VLMs", "Video analytics"],
+  },
+  {
+    id: "governance",
+    index: "05",
+    title: "LLM Evaluation, Monitoring & AI Governance",
+    tagline: "AI reliability",
+    status: "Cross-platform initiative",
+    summary: "Makes AI-assisted decisions easier to test, trace and review across enterprise workflows.",
+    bullets: [
+      "Curated test cases, structured evaluation criteria and feedback help identify missing evidence and unreliable responses.",
+      "Confidence-based routing and deterministic rules direct sensitive decisions to human reviewers. Access checks, audit trails and token monitoring support controlled execution.",
+    ],
+    stack: ["LLM evaluation", "Human review", "Observability", "Access control"],
   },
 ];
 
-export type EducationItem = {
-  degree: string;
-  institute: string;
-  period: string;
-  score: string;
-};
-
-export const education: EducationItem[] = [
+export const education = [
   {
-    degree: "M.Tech — Software Systems",
-    institute: "BITS Pilani (WILP)",
-    period: "Jun 2022 — Jun 2026",
+    degree: "M.Tech in Software Systems",
+    institute: "BITS Pilani · Work Integrated Learning Programme",
+    period: "Jun 2022 – Jun 2026",
     score: "CGPA 8.1",
+    detail: "Software architecture, distributed systems, middleware and stream processing.",
   },
   {
-    degree: "B.Sc. Computer Science",
-    institute: "Pillai College of Arts, Commerce & Science (Autonomous)",
-    period: "Jun 2019 — Mar 2022",
+    degree: "Bachelor of Computer Science",
+    institute: "Pillai College of Arts, Commerce & Science",
+    period: "2019 – 2022",
     score: "CGPA 9.0",
-  },
-  {
-    degree: "Higher Secondary — Science (CBSE)",
-    institute: "Kendriya Vidyalaya Jr. College",
-    period: "Jun 2017 — Mar 2019",
-    score: "90%",
-  },
-  {
-    degree: "Secondary School (CBSE)",
-    institute: "Datta Meghe World Academy School",
-    period: "Jun 2016 — Mar 2017",
-    score: "92.8%",
+    detail: "Algorithms, databases, operating systems and computer networks.",
   },
 ];
 
 export const certifications = [
   {
-    title: "IBM Generative AI Engineering",
-    issuer: "Coursera · IBM",
-    badge: "GENAI",
-  },
-  {
-    title: "Server-Side Development with Node.js, Express & MongoDB",
+    title: "Server Side Development with Node.js, Express and MongoDB",
     issuer: "Coursera",
-    badge: "BACKEND",
+    date: "Jul 2022",
+    badge: "Backend",
   },
   {
-    title: "The Ultimate React Course — React, Next.js, Redux & More",
-    issuer: "Udemy",
-    badge: "FRONTEND",
+    title: "Node.js Essential Training",
+    issuer: "LinkedIn",
+    date: "Jun 2022",
+    badge: "Node.js",
   },
 ];
 

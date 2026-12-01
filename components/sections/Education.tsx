@@ -87,8 +87,8 @@ export function Education() {
                 transition={{ duration: 0.7, delay: i * 0.08 }}
                 className={`relative grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-12 ${
                   i % 2 === 0
-                    ? "md:[&>*:first-child]:order-1"
-                    : "md:[&>*:first-child]:order-2"
+                    ? "md:[&>*:first-child]:col-start-1"
+                    : "md:[&>*:first-child]:col-start-2"
                 }`}
               >
                 <div
@@ -111,6 +111,7 @@ export function Education() {
                     <div className="mt-1 text-sm text-text">
                       {edu.institute}
                     </div>
+                    <p className="mt-2 text-sm text-text-mute">{edu.detail}</p>
                     <div className="mt-3 font-mono text-[10px] uppercase tracking-[0.25em] text-text-mute">
                       {edu.period}
                     </div>

@@ -73,15 +73,15 @@ export function CustomCursor() {
   const dotScale = isPressed ? baseDotScale * 0.55 : baseDotScale;
   const ringScale = isPressed ? baseRingScale * 0.78 : baseRingScale;
   const ringBg = isPressed
-    ? "rgba(255,46,99,0.32)"
+    ? "rgba(var(--accent-rgb), 0.32)"
     : variant === "hover"
-      ? "rgba(255,46,99,0.18)"
-      : "rgba(255,255,255,0.0)";
+      ? "rgba(var(--accent-rgb), 0.18)"
+      : "rgba(255, 255, 255, 0.0)";
   const ringBorder = isPressed
-    ? "rgba(255,46,99,1)"
+    ? "rgba(var(--accent-rgb), 1)"
     : variant === "hover"
-      ? "rgba(255,46,99,0.95)"
-      : "rgba(255,255,255,0.45)";
+      ? "rgba(var(--accent-rgb), 0.95)"
+      : "rgba(255, 255, 255, 0.45)";
 
   return (
     <>

@@ -1,4 +1,5 @@
 import { profile } from "@/lib/data";
+import { THEME_COLORS } from "@/lib/theme";
 import type { Metadata } from "next";
 import { anton, geist, jetbrainsMono } from "./fonts";
 import { SmoothScroll } from "@/components/effects/SmoothScroll";
@@ -12,7 +13,8 @@ import "./globals.css";
 
 const portfolioUrl = "https://portfoliovercel-ebon.vercel.app";
 const title = `${profile.name} — ${profile.title}`;
-const description = "Jayesh Koli’s work at Jio Platforms spans Python agents, MCP, retrieval and AI governance. Explore enterprise projects, backend engineering and an M.Tech from BITS Pilani.";
+const description =
+  "Enterprise AI & GenAI Engineer at Jio Platforms Limited with an M.Tech in Software Systems from BITS Pilani. Engineering agentic AI, MCP integrations, role-aware RAG, AI governance, and scalable Python backend systems.";
 
 export const metadata: Metadata = {
   title,
@@ -20,7 +22,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(portfolioUrl),
   alternates: { canonical: "/" },
   openGraph: { title, description, type: "website", url: "/", images: [{ url: "/me.jpg", alt: profile.name }] },
-  twitter: { card: "summary", title, description, images: ["/me.jpg"] },
+  twitter: { card: "summary_large_image", title, description, images: ["/me.jpg"] },
 };
 
 const person = {
@@ -29,13 +31,28 @@ const person = {
   name: profile.name,
   jobTitle: profile.title,
   url: portfolioUrl,
+  email: `mailto:${profile.email}`,
   sameAs: [profile.linkedin, profile.github],
   worksFor: { "@type": "Organization", name: "Jio Platforms Limited" },
-  alumniOf: { "@type": "CollegeOrUniversity", name: "BITS Pilani" },
+  alumniOf: [
+    { "@type": "CollegeOrUniversity", name: "BITS Pilani" },
+    { "@type": "CollegeOrUniversity", name: "Pillai College of Arts, Commerce & Science" },
+  ],
+  knowsAbout: [
+    "Generative AI",
+    "Agentic AI",
+    "Large Language Models",
+    "Retrieval-Augmented Generation",
+    "Model Context Protocol",
+    "AI Governance",
+    "Python",
+    "Distributed Systems",
+    "Computer Vision",
+  ],
 };
 
 export const viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: THEME_COLORS.bg,
 };
 
 export default function RootLayout({

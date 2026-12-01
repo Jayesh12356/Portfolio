@@ -8,21 +8,40 @@ import {
   useReducedMotion,
   useSpring,
 } from "framer-motion";
-import { Cloud, Database, Network, Sparkles } from "lucide-react";
+import {
+  ArrowDown,
+  Cloud,
+  Database,
+  Network,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 import { profile, socials } from "@/lib/data";
 import { TextReveal } from "@/components/effects/TextReveal";
 import { TiltCard } from "@/components/effects/TiltCard";
 import { HeroBlob } from "@/components/effects/HeroBlob";
 import { GlowButton } from "@/components/ui/GlowButton";
+import { cn } from "@/lib/utils";
 
 const PRELOADER_OFFSET = 2.5;
 
+const DISCIPLINES = [
+  { label: "GenAI & LLMs", Icon: Sparkles },
+  { label: "Agentic AI & MCP", Icon: Network },
+  { label: "RAG & Retrieval", Icon: Database },
+  { label: "Backend & Cloud", Icon: Cloud },
+  { label: "AI Governance", Icon: ShieldCheck },
+];
+
 export function Hero() {
   const reduce = useReducedMotion();
+  const offset = reduce ? 0 : PRELOADER_OFFSET;
+  const [activeDiscipline, setActiveDiscipline] = useState<string | null>(null);
+
   return (
     <section
       id="hero"
-      className="relative min-h-[100svh] overflow-hidden pb-24 pt-32 md:pb-32 md:pt-40"
+      className="relative min-h-[100svh] overflow-hidden pb-20 pt-28 md:pb-32 md:pt-40"
     >
       <div className="pointer-events-none absolute inset-0 bg-grid opacity-25" />
       <div className="pointer-events-none absolute left-1/2 top-1/3 h-[60vmin] w-[60vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-radial-glow opacity-70" />
@@ -32,7 +51,7 @@ export function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: PRELOADER_OFFSET + 0.0, duration: 0.6 }}
+            transition={{ delay: offset + 0.0, duration: 0.6 }}
             className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] text-text-mute"
           >
             <span className="h-px w-10 bg-accent" />
@@ -43,19 +62,19 @@ export function Hero() {
             <TextReveal
               text="Hi, I'm"
               by="word"
-              delay={PRELOADER_OFFSET + 0.05}
+              delay={offset + 0.05}
               className="block"
             />
             <TextReveal
               text="Jayesh Koli"
               by="word"
-              delay={PRELOADER_OFFSET + 0.25}
+              delay={offset + 0.25}
               className="block text-accent text-glow"
             />
             <TextReveal
               text={profile.title}
               by="word"
-              delay={PRELOADER_OFFSET + 0.45}
+              delay={offset + 0.45}
               className="block pt-2 text-[0.69em] leading-[1.03] text-text-mute"
             />
           </h1>
@@ -63,7 +82,7 @@ export function Hero() {
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: PRELOADER_OFFSET + 0.85, duration: 0.6 }}
+            transition={{ delay: offset + 0.85, duration: 0.6 }}
             className="max-w-xl text-balance text-base leading-relaxed text-text-mute md:text-lg"
           >
             {profile.intro}
@@ -72,8 +91,8 @@ export function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: PRELOADER_OFFSET + 1.05, duration: 0.6 }}
-            className="flex flex-wrap items-start gap-x-12 gap-y-6"
+            transition={{ delay: offset + 1.05, duration: 0.6 }}
+            className="flex flex-wrap items-start gap-x-10 gap-y-6"
           >
             <div>
               <div className="mb-3 font-mono text-[10px] uppercase tracking-[0.3em] text-text-mute">
@@ -97,26 +116,37 @@ export function Hero() {
             </div>
 
             <div>
-              <div className="mb-3 font-mono text-[10px] uppercase tracking-[0.3em] text-text-mute">
-                / Core disciplines
+              <div className="mb-3 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.3em] text-text-mute">
+                <span>/ Core disciplines</span>
+                {activeDiscipline && (
+                  <span className="text-accent">· {activeDiscipline}</span>
+                )}
               </div>
-              <div className="flex gap-3">
-                {[
-                  { label: "GenAI", Icon: Sparkles },
-                  { label: "Agent orchestration", Icon: Network },
-                  { label: "Retrieval systems", Icon: Database },
-                  { label: "Backend & cloud", Icon: Cloud },
-                ].map((s) => (
-                  <div
-                    key={s.label}
-                    title={s.label}
-                    role="img"
-                    aria-label={s.label}
-                    className="grid h-11 w-11 place-items-center rounded-2xl border border-border bg-panel/60 text-text-mute backdrop-blur"
-                  >
-                    <s.Icon size={16} strokeWidth={1.6} />
-                  </div>
-                ))}
+              <div className="flex flex-wrap gap-2.5 sm:gap-3">
+                {DISCIPLINES.map((s) => {
+                  const isActive = activeDiscipline === s.label;
+                  return (
+                    <button
+                      key={s.label}
+                      type="button"
+                      title={s.label}
+                      aria-label={s.label}
+                      onMouseEnter={() => setActiveDiscipline(s.label)}
+                      onMouseLeave={() => setActiveDiscipline(null)}
+                      onFocus={() => setActiveDiscipline(s.label)}
+                      onBlur={() => setActiveDiscipline(null)}
+                      data-cursor="hover"
+                      className={cn(
+                        "grid h-11 w-11 place-items-center rounded-2xl border bg-panel/60 backdrop-blur transition-all duration-300",
+                        isActive
+                          ? "-translate-y-0.5 border-accent text-accent shadow-[var(--accent-glow)]"
+                          : "border-border text-text-mute hover:-translate-y-0.5 hover:border-accent hover:text-accent",
+                      )}
+                    >
+                      <s.Icon size={16} strokeWidth={1.6} />
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </motion.div>
@@ -124,7 +154,7 @@ export function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: PRELOADER_OFFSET + 1.25, duration: 0.6 }}
+            transition={{ delay: offset + 1.25, duration: 0.6 }}
             className="flex flex-col items-stretch gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center"
           >
             <motion.div
@@ -133,7 +163,7 @@ export function Hero() {
                 duration: 3.2,
                 ease: "easeInOut",
                 repeat: Infinity,
-                delay: PRELOADER_OFFSET + 2.0,
+                delay: offset + 2.0,
               }}
               className="w-full sm:w-auto"
             >
@@ -160,7 +190,7 @@ export function Hero() {
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{
-            delay: PRELOADER_OFFSET + 0.15,
+            delay: offset + 0.15,
             duration: 1.1,
             ease: [0.16, 1, 0.3, 1],
           }}
@@ -175,10 +205,35 @@ export function Hero() {
             <PortraitCard />
           </TiltCard>
 
+          <div className="mt-4 grid grid-cols-2 gap-3 md:hidden">
+            <div className="rounded-2xl border border-border bg-panel/80 p-3.5 backdrop-blur">
+              <div className="font-mono text-[9px] uppercase tracking-[0.26em] text-accent">
+                / Since
+              </div>
+              <div className="mt-1 font-display text-xl leading-none">
+                June 2022
+              </div>
+              <div className="mt-1 text-[11px] text-text-mute">
+                engineering at Jio
+              </div>
+            </div>
+            <div className="rounded-2xl border border-border bg-panel/80 p-3.5 backdrop-blur">
+              <div className="font-mono text-[9px] uppercase tracking-[0.26em] text-accent">
+                / Scale
+              </div>
+              <div className="mt-1 font-display text-xl leading-none">
+                10,000+
+              </div>
+              <div className="mt-1 text-[11px] text-text-mute">
+                enterprise platform users
+              </div>
+            </div>
+          </div>
+
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: PRELOADER_OFFSET + 1.0, duration: 0.6 }}
+            transition={{ delay: offset + 1.0, duration: 0.6 }}
             className="absolute -left-2 -top-14 hidden md:block lg:-left-4"
           >
             <motion.div
@@ -187,7 +242,7 @@ export function Hero() {
                 duration: 4.6,
                 ease: "easeInOut",
                 repeat: Infinity,
-                delay: PRELOADER_OFFSET + 1.7,
+                delay: offset + 1.7,
               }}
               className="w-44 rounded-2xl border border-border bg-panel/80 p-4 backdrop-blur shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
               data-cursor="hover"
@@ -207,7 +262,7 @@ export function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: PRELOADER_OFFSET + 1.15, duration: 0.6 }}
+            transition={{ delay: offset + 1.15, duration: 0.6 }}
             className="absolute right-0 top-full mt-3 hidden md:block lg:-right-4"
           >
             <motion.div
@@ -216,7 +271,7 @@ export function Hero() {
                 duration: 5.4,
                 ease: "easeInOut",
                 repeat: Infinity,
-                delay: PRELOADER_OFFSET + 1.95,
+                delay: offset + 1.95,
               }}
               className="w-52 rounded-2xl border border-border bg-panel/80 p-4 backdrop-blur shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
               data-cursor="hover"
@@ -234,6 +289,24 @@ export function Hero() {
           </motion.div>
         </motion.div>
       </div>
+
+      <motion.a
+        href="#about"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: offset + 1.6, duration: 0.8 }}
+        aria-label="Scroll to About section"
+        data-cursor="hover"
+        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 items-center gap-2.5 rounded-full border border-border/70 bg-panel/50 px-4 py-1.5 font-mono text-[9px] uppercase tracking-[0.3em] text-text-mute backdrop-blur transition-colors hover:border-accent/60 hover:text-accent lg:inline-flex"
+      >
+        <span>Scroll</span>
+        <motion.span
+          animate={reduce ? undefined : { y: [0, 3, 0] }}
+          transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <ArrowDown size={11} className="text-accent" />
+        </motion.span>
+      </motion.a>
     </section>
   );
 }
@@ -266,7 +339,7 @@ function PortraitCard() {
       ref={containerRef}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
-      className="group relative h-full w-full overflow-hidden rounded-3xl border border-border bg-panel shadow-[0_0_60px_rgba(255,46,99,0.16)] transition-shadow duration-700 ease-out hover:shadow-[0_0_100px_rgba(255,46,99,0.32)]"
+      className="group relative h-full w-full overflow-hidden rounded-3xl border border-border bg-panel shadow-[0_0_60px_rgba(var(--accent-rgb),0.16)] transition-shadow duration-700 ease-out hover:shadow-[0_0_100px_rgba(var(--accent-rgb),0.32)]"
       data-cursor="hover"
     >
       <motion.div
@@ -295,7 +368,7 @@ function PortraitCard() {
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 z-10 rounded-3xl"
-        style={{ boxShadow: "inset 0 0 120px 30px rgba(10,10,10,0.85)" }}
+        style={{ boxShadow: "inset 0 0 120px 30px rgba(var(--bg-rgb), 0.85)" }}
       />
 
       <div className="pointer-events-none absolute inset-0 z-20 rounded-3xl ring-1 ring-inset ring-accent/30 transition-all duration-500 group-hover:ring-accent/60" />
@@ -305,7 +378,7 @@ function PortraitCard() {
         className="pointer-events-none absolute inset-0 z-20 rounded-3xl opacity-0 transition-opacity duration-700 group-hover:opacity-100"
         style={{
           background:
-            "radial-gradient(120% 80% at 50% 0%, rgba(255,46,99,0.18), transparent 55%)",
+            "radial-gradient(120% 80% at 50% 0%, rgba(var(--accent-rgb), 0.18), transparent 55%)",
         }}
       />
 
@@ -315,7 +388,7 @@ function PortraitCard() {
             / Current focus
           </div>
           <div className="mt-1 font-display text-lg leading-none">
-            Enterprise agents
+            Agentic AI &amp; RAG
           </div>
         </div>
         <div className="grid h-10 w-10 place-items-center rounded-full border border-accent/40 bg-accent/10 text-accent">
@@ -337,12 +410,12 @@ function PortraitFallback() {
       >
         <defs>
           <linearGradient id="silhouette" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#202024" />
-            <stop offset="100%" stopColor="#0a0a0a" />
+            <stop offset="0%" stopColor="var(--color-panel-3)" />
+            <stop offset="100%" stopColor="var(--color-bg)" />
           </linearGradient>
           <radialGradient id="halo" cx="0.5" cy="0.35" r="0.6">
-            <stop offset="0%" stopColor="rgba(255,46,99,0.3)" />
-            <stop offset="100%" stopColor="rgba(255,46,99,0)" />
+            <stop offset="0%" stopColor="rgba(var(--accent-rgb), 0.3)" />
+            <stop offset="100%" stopColor="rgba(var(--accent-rgb), 0)" />
           </radialGradient>
         </defs>
         <rect width="200" height="250" fill="url(#halo)" />
@@ -352,13 +425,13 @@ function PortraitFallback() {
           rx="32"
           ry="38"
           fill="url(#silhouette)"
-          stroke="#2a2a2e"
+          stroke="var(--color-border)"
           strokeWidth="0.6"
         />
         <path
           d="M 50 250 L 50 188 Q 50 142 100 142 Q 150 142 150 188 L 150 250 Z"
           fill="url(#silhouette)"
-          stroke="#2a2a2e"
+          stroke="var(--color-border)"
           strokeWidth="0.6"
         />
       </svg>

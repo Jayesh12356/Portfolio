@@ -29,19 +29,29 @@ function MarqueeRow({
     ).matches;
     if (reduced) return;
 
-    const distance = el.scrollWidth / 2;
-    const fromX = reverse ? -distance : 0;
-    const toX = reverse ? 0 : -distance;
+    const startTween = () => {
+      tweenRef.current?.kill();
+      const distance = el.scrollWidth / 2;
+      if (!distance) return;
+      const fromX = reverse ? -distance : 0;
+      const toX = reverse ? 0 : -distance;
 
-    gsap.set(el, { x: fromX });
-    tweenRef.current = gsap.to(el, {
-      x: toX,
-      duration,
-      ease: "none",
-      repeat: -1,
-    });
+      gsap.set(el, { x: fromX });
+      tweenRef.current = gsap.to(el, {
+        x: toX,
+        duration,
+        ease: "none",
+        repeat: -1,
+      });
+    };
+
+    startTween();
+
+    const ro = new ResizeObserver(() => startTween());
+    ro.observe(el);
 
     return () => {
+      ro.disconnect();
       tweenRef.current?.kill();
     };
   }, [duration, reverse]);

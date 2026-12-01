@@ -3,6 +3,7 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
+import { THEME_COLORS } from "@/lib/theme";
 
 const vertexShader = /* glsl */ `
   uniform float uTime;
@@ -104,12 +105,22 @@ function Blob() {
       uTime: { value: 0 },
       uMouse: { value: new THREE.Vector2(0, 0) },
       uIntensity: { value: 0.32 },
-      uColor: { value: new THREE.Color("#ff2e63") },
-      uBaseColor: { value: new THREE.Color("#0a0a0a") },
-      uHighlight: { value: new THREE.Color("#ff8fae") },
+      uColor: { value: new THREE.Color(THEME_COLORS.accent) },
+      uBaseColor: { value: new THREE.Color(THEME_COLORS.bg) },
+      uHighlight: { value: new THREE.Color(THEME_COLORS.accent).lerp(new THREE.Color("#ffffff"), 0.28) },
     }),
     []
   );
+
+  useEffect(() => {
+    const styles = getComputedStyle(document.documentElement);
+    const accent = styles.getPropertyValue("--color-accent").trim();
+    const bg = styles.getPropertyValue("--color-bg").trim();
+    const soft = styles.getPropertyValue("--color-accent-soft").trim();
+    if (accent) uniforms.uColor.value.set(accent);
+    if (bg) uniforms.uBaseColor.value.set(bg);
+    if (soft) uniforms.uHighlight.value.set(soft).lerp(new THREE.Color("#ffffff"), 0.28);
+  }, [uniforms]);
 
   useFrame(({ clock, pointer }) => {
     if (matRef.current) {
@@ -161,7 +172,7 @@ export function HeroBlob({ className }: { className?: string }) {
           className="absolute inset-1/4 rounded-full opacity-90 blur-3xl"
           style={{
             background:
-              "radial-gradient(circle at 50% 50%, #ff2e63 0%, rgba(255,46,99,0.5) 35%, transparent 70%)",
+              "radial-gradient(circle at 50% 50%, var(--color-accent) 0%, rgba(var(--accent-rgb), 0.5) 35%, transparent 70%)",
           }}
         />
       </div>

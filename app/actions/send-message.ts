@@ -2,6 +2,7 @@
 
 import { Resend } from "resend";
 import { z } from "zod";
+import { THEME_COLORS } from "@/lib/theme";
 
 const schema = z.object({
   name: z
@@ -43,25 +44,25 @@ function renderHtml(input: { name: string; email: string; message: string }) {
   const safeEmail = escapeHtml(input.email);
   return `<!doctype html>
 <html>
-  <body style="margin:0;padding:0;background:#0a0a0a;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#eaeaea;">
+  <body style="margin:0;padding:0;background:${THEME_COLORS.bg};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:${THEME_COLORS.text};">
     <div style="max-width:560px;margin:0 auto;padding:32px 24px;">
-      <div style="font-family:Georgia,serif;font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:#FF2E63;">/ New Portfolio Inquiry</div>
+      <div style="font-family:Georgia,serif;font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:${THEME_COLORS.accent};">/ New Portfolio Inquiry</div>
       <h1 style="margin:8px 0 24px;font-size:22px;font-weight:700;letter-spacing:-0.01em;color:#ffffff;">From ${safeName}</h1>
-      <table role="presentation" style="width:100%;border-collapse:collapse;background:#141416;border:1px solid #2a2a2e;border-radius:12px;">
+      <table role="presentation" style="width:100%;border-collapse:collapse;background:${THEME_COLORS.panel};border:1px solid ${THEME_COLORS.border};border-radius:12px;">
         <tr>
-          <td style="padding:14px 18px;border-bottom:1px solid #2a2a2e;font-size:11px;text-transform:uppercase;letter-spacing:0.18em;color:#9a9aa0;width:90px;">Name</td>
-          <td style="padding:14px 18px;border-bottom:1px solid #2a2a2e;font-size:14px;color:#eaeaea;">${safeName}</td>
+          <td style="padding:14px 18px;border-bottom:1px solid ${THEME_COLORS.border};font-size:11px;text-transform:uppercase;letter-spacing:0.18em;color:${THEME_COLORS.textMute};width:90px;">Name</td>
+          <td style="padding:14px 18px;border-bottom:1px solid ${THEME_COLORS.border};font-size:14px;color:${THEME_COLORS.text};">${safeName}</td>
         </tr>
         <tr>
-          <td style="padding:14px 18px;border-bottom:1px solid #2a2a2e;font-size:11px;text-transform:uppercase;letter-spacing:0.18em;color:#9a9aa0;">Email</td>
-          <td style="padding:14px 18px;border-bottom:1px solid #2a2a2e;font-size:14px;color:#eaeaea;"><a href="mailto:${safeEmail}" style="color:#FF2E63;text-decoration:none;">${safeEmail}</a></td>
+          <td style="padding:14px 18px;border-bottom:1px solid ${THEME_COLORS.border};font-size:11px;text-transform:uppercase;letter-spacing:0.18em;color:${THEME_COLORS.textMute};">Email</td>
+          <td style="padding:14px 18px;border-bottom:1px solid ${THEME_COLORS.border};font-size:14px;color:${THEME_COLORS.text};"><a href="mailto:${safeEmail}" style="color:${THEME_COLORS.accent};text-decoration:none;">${safeEmail}</a></td>
         </tr>
         <tr>
-          <td style="padding:14px 18px;font-size:11px;text-transform:uppercase;letter-spacing:0.18em;color:#9a9aa0;vertical-align:top;">Message</td>
-          <td style="padding:14px 18px;font-size:14px;color:#eaeaea;line-height:1.6;">${safeMessage}</td>
+          <td style="padding:14px 18px;font-size:11px;text-transform:uppercase;letter-spacing:0.18em;color:${THEME_COLORS.textMute};vertical-align:top;">Message</td>
+          <td style="padding:14px 18px;font-size:14px;color:${THEME_COLORS.text};line-height:1.6;">${safeMessage}</td>
         </tr>
       </table>
-      <p style="margin:24px 0 0;font-size:12px;color:#6a6a70;">Sent from the portfolio contact form. Reply directly to this email to reach the sender.</p>
+      <p style="margin:24px 0 0;font-size:12px;color:${THEME_COLORS.textDim};">Sent from the portfolio contact form. Reply directly to this email to reach the sender.</p>
     </div>
   </body>
 </html>`;

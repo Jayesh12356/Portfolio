@@ -6,6 +6,7 @@ import { GraduationCap } from "lucide-react";
 import { education } from "@/lib/data";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { TextReveal } from "@/components/effects/TextReveal";
+import { SpotlightCard } from "@/components/effects/SpotlightCard";
 
 export function Education() {
   const timelineRef = useRef<HTMLDivElement>(null);
@@ -29,9 +30,9 @@ export function Education() {
         <div className="flex flex-col gap-6">
           <SectionLabel>Education</SectionLabel>
           <h2 className="font-display text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.95] tracking-tight">
-            <TextReveal text="Foundations" by="word" className="block" />
+            <TextReveal text="Academic" by="word" className="block" />
             <TextReveal
-              text="Across The Years."
+              text="Foundations."
               by="word"
               delay={0.15}
               className="block text-text-mute"
@@ -39,7 +40,7 @@ export function Education() {
           </h2>
         </div>
 
-        <div ref={timelineRef} className="relative mt-16 ml-4 md:ml-0">
+        <div ref={timelineRef} className="relative ml-4 mt-16 md:ml-0">
           <svg
             aria-hidden
             preserveAspectRatio="none"
@@ -51,7 +52,7 @@ export function Education() {
               y1="0"
               x2="1"
               y2="100"
-              stroke="#2a2a2e"
+              stroke="var(--color-border)"
               strokeWidth="1"
               vectorEffect="non-scaling-stroke"
             />
@@ -60,13 +61,13 @@ export function Education() {
               y1="0"
               x2="1"
               y2="100"
-              stroke="#ff2e63"
+              stroke="var(--color-accent)"
               strokeWidth="1.6"
               vectorEffect="non-scaling-stroke"
               strokeLinecap="round"
               style={{
                 pathLength,
-                filter: "drop-shadow(0 0 6px rgba(255,46,99,0.55))",
+                filter: "drop-shadow(0 0 6px rgba(var(--accent-rgb), 0.55))",
               }}
             />
           </svg>
@@ -74,7 +75,7 @@ export function Education() {
           <motion.span
             aria-hidden
             style={{ top: dotY }}
-            className="pointer-events-none absolute left-3 -ml-[5px] -mt-[5px] block h-2.5 w-2.5 rounded-full bg-accent shadow-[0_0_14px_rgba(255,46,99,0.85)] md:left-1/2"
+            className="pointer-events-none absolute left-3 -ml-[5px] -mt-[5px] block h-2.5 w-2.5 rounded-full bg-accent shadow-[0_0_14px_rgba(var(--accent-rgb),0.85)] md:left-1/2"
           />
 
           <div className="flex flex-col gap-12">
@@ -96,26 +97,33 @@ export function Education() {
                     i % 2 === 0 ? "md:pr-12 md:text-right" : "md:pl-12"
                   }`}
                 >
-                  <div className="rounded-2xl border border-border bg-panel/60 p-6 backdrop-blur transition-all duration-500 hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-[0_0_30px_rgba(255,46,99,0.12)]">
+                  <SpotlightCard className="rounded-2xl transition-transform duration-500 hover:-translate-y-0.5">
                     <div
-                      className={`flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-accent ${
-                        i % 2 === 0 ? "md:justify-end" : ""
-                      }`}
+                      data-cursor="hover"
+                      className="rounded-2xl border border-border bg-panel/60 p-6 backdrop-blur transition-colors duration-500 hover:border-accent/50 hover:shadow-[0_0_30px_rgba(var(--accent-rgb),0.12)]"
                     >
-                      <GraduationCap size={14} strokeWidth={1.6} />
-                      <span>{edu.score}</span>
+                      <div
+                        className={`flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-accent ${
+                          i % 2 === 0 ? "md:justify-end" : ""
+                        }`}
+                      >
+                        <GraduationCap size={14} strokeWidth={1.6} />
+                        <span>{edu.score}</span>
+                      </div>
+                      <h3 className="mt-3 font-display text-2xl leading-tight tracking-tight md:text-3xl">
+                        {edu.degree}
+                      </h3>
+                      <div className="mt-1 text-sm text-text">
+                        {edu.institute}
+                      </div>
+                      <p className="mt-2 text-sm leading-relaxed text-text-mute">
+                        {edu.detail}
+                      </p>
+                      <div className="mt-3 font-mono text-[10px] uppercase tracking-[0.25em] text-text-mute">
+                        {edu.period}
+                      </div>
                     </div>
-                    <h3 className="mt-3 font-display text-2xl leading-tight tracking-tight md:text-3xl">
-                      {edu.degree}
-                    </h3>
-                    <div className="mt-1 text-sm text-text">
-                      {edu.institute}
-                    </div>
-                    <p className="mt-2 text-sm text-text-mute">{edu.detail}</p>
-                    <div className="mt-3 font-mono text-[10px] uppercase tracking-[0.25em] text-text-mute">
-                      {edu.period}
-                    </div>
-                  </div>
+                  </SpotlightCard>
                 </div>
 
                 <div

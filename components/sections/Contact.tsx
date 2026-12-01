@@ -6,6 +6,7 @@ import { AlertCircle, Check, Copy, Loader2, Send } from "lucide-react";
 import { contactPills } from "@/lib/data";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { TextReveal } from "@/components/effects/TextReveal";
+import { SpotlightCard } from "@/components/effects/SpotlightCard";
 import { GlowButton } from "@/components/ui/GlowButton";
 import { sendMessage } from "@/app/actions/send-message";
 
@@ -99,11 +100,22 @@ function ContactPill({ pill, index }: { pill: Pill; index: number }) {
       <button
         type="button"
         onClick={onCopy}
-        aria-label={`Copy ${pill.label}`}
+        aria-label={copied ? `${pill.label} copied` : `Copy ${pill.label}`}
         data-cursor="hover"
-        className="grid h-9 w-9 place-items-center rounded-full border border-border bg-bg/80 text-text-mute transition-colors hover:border-accent hover:text-accent"
+        className={`grid h-9 shrink-0 place-items-center rounded-full border transition-all duration-300 ${
+          copied
+            ? "border-accent bg-accent/15 px-3 text-accent"
+            : "w-9 border-border bg-bg/80 text-text-mute hover:border-accent hover:text-accent"
+        }`}
       >
-        {copied ? <Check size={14} /> : <Copy size={14} />}
+        {copied ? (
+          <span className="flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.18em]">
+            <Check size={12} />
+            Copied
+          </span>
+        ) : (
+          <Copy size={14} />
+        )}
       </button>
     </motion.div>
   );
@@ -191,16 +203,17 @@ function ContactForm() {
   );
 
   return (
-    <motion.form
-      onSubmit={onFormSubmit}
-      initial={{ opacity: 0, y: 32 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.8, delay: 0.1 }}
-      className="relative flex flex-col gap-4 rounded-3xl border border-border bg-panel/60 p-8 backdrop-blur md:p-10"
-      noValidate
-      aria-busy={isPending || undefined}
-    >
+    <SpotlightCard className="rounded-3xl" radius={420} intensity={0.09}>
+      <motion.form
+        onSubmit={onFormSubmit}
+        initial={{ opacity: 0, y: 32 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.8, delay: 0.1 }}
+        className="relative flex flex-col gap-4 rounded-3xl border border-border bg-panel/60 p-8 backdrop-blur md:p-10"
+        noValidate
+        aria-busy={isPending || undefined}
+      >
       <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent">
         / Send a Message
       </div>
@@ -321,7 +334,8 @@ function ContactForm() {
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.form>
+      </motion.form>
+    </SpotlightCard>
   );
 }
 

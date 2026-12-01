@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { THEME_COLORS } from "@/lib/theme";
 
 export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
@@ -13,8 +14,8 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#ff2e63",
-          color: "#0a0a0a",
+          background: THEME_COLORS.accent,
+          color: THEME_COLORS.bg,
           fontSize: 22,
           fontWeight: 900,
           fontFamily: "Arial Black, sans-serif",

@@ -10,11 +10,11 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/jayesh-koli-042357227/",
   github: "https://github.com/Jayesh12356",
   intro:
-    "With 4+ years of enterprise engineering at Jio Platforms Limited, I architect Generative AI and Agentic AI systems — uniting LLMs, custom Python orchestration, MCP, and role-aware RAG with scalable backend and distributed architecture.",
+    "At Jio Platforms Limited, I engineer enterprise AI systems connecting LLM reasoning, custom Python agent orchestration, MCP tool integrations, and role-aware RAG with reliable backend architecture.",
   about: [
-    "Starting in June 2022 with enterprise backend and distributed systems at Jio Platforms Limited, I built finance and procurement services grounded in deterministic rules, access controls, and event-driven reliability.",
-    "Today, my work focuses on Generative AI and LLM engineering, custom plain-Python Agentic AI and MCP integrations, permission-aware RAG, and AI-powered software engineering automation — alongside active personal exploration in Computer Vision and multimodal AI.",
-    "With an M.Tech in Software Systems from BITS Pilani, I engineer AI solutions end-to-end with security, governance, human oversight, and cost-efficient execution built in.",
+    "Starting in June 2022 with enterprise backend engineering and distributed systems at Jio Platforms Limited, I built finance and procurement platforms grounded in deterministic rules, access boundaries, and event-driven reliability.",
+    "Today, my work spans Generative AI and LLM engineering, custom plain-Python Agentic AI and MCP integrations, permission-aware RAG, and AI-powered software engineering automation — alongside active personal exploration in Computer Vision and multimodal AI.",
+    "With an M.Tech in Software Systems from BITS Pilani, I engineer complete AI systems end-to-end with evaluation, security, governance, and cost-efficient execution built in.",
   ],
 };
 
@@ -53,15 +53,14 @@ export const expertise: ExpertiseDomain[] = [
     focus: "Grounded Retrieval & Generation",
     status: "Production Engineering",
     detail:
-      "Designing role-scoped RAG pipelines with document chunking, vector indexing, metadata pre-filtering, query rephrasing, and conversational context caching for grounded outputs.",
+      "Designing role-scoped RAG and document intelligence pipelines using embeddings, semantic search, metadata filtering, query rephrasing, and conversational context management.",
     stack: [
-      "LLMs",
+      "Large Language Models (LLMs)",
       "RAG",
-      "Embeddings",
-      "pgvector",
-      "FAISS",
-      "Metadata Filtering",
-      "Prompt Orchestration",
+      "Prompt & Context Engineering",
+      "Embeddings & Semantic Search",
+      "pgvector / FAISS",
+      "Document Intelligence",
     ],
   },
   {
@@ -70,29 +69,30 @@ export const expertise: ExpertiseDomain[] = [
     focus: "Custom Python Orchestration",
     status: "Production Engineering",
     detail:
-      "Implementing plain-Python agent orchestrators using the OpenAI Python SDK for direct control over tool selection, execution flow, state, context, and MCP authorization.",
+      "Building custom plain-Python agent orchestrators with the OpenAI Python SDK — retaining direct control over intent, tool selection, execution flow, conversation state, and RBAC.",
     stack: [
-      "Python",
+      "Custom Python Orchestration",
       "OpenAI Python SDK",
-      "MCP",
-      "Tool Calling",
-      "Context & State",
-      "RBAC",
+      "Model Context Protocol (MCP)",
+      "Tool Calling & Discovery",
+      "Conversation State",
+      "Authorized Execution",
     ],
   },
   {
     id: "vision-multimodal",
     title: "Computer Vision & Multimodal AI",
-    focus: "Proposed Pipeline Exploration",
+    focus: "Exploratory Video Intelligence",
     status: "Personal Exploration",
     detail:
-      "Exploring detection, segmentation, multi-object tracking, and Vision Language Models to transform video streams into searchable event context under low-light and latency constraints.",
+      "Exploring detection, segmentation, multi-object tracking, and Vision Language Models (VLMs) for temporal video reasoning and searchable event intelligence under latency and low-light constraints.",
     stack: [
+      "Computer Vision",
+      "Vision Language Models (VLMs)",
       "YOLO",
       "SAM 3",
       "Deep OC-SORT",
-      "VLMs",
-      "InsightFace / ArcFace",
+      "InsightFace & ArcFace",
       "Milvus",
     ],
   },
@@ -102,15 +102,16 @@ export const expertise: ExpertiseDomain[] = [
     focus: "Agentic SDLC Workflows",
     status: "Production Engineering",
     detail:
-      "Connecting functional requirements, repository standards, planning, code generation, and Playwright validation feedback loops to produce controlled, testable Git changes.",
+      "Converting functional requirements into validated code changes using repository context, planning, automated Playwright testing, failure feedback refinement, and controlled Git operations.",
     stack: [
+      "Agentic Software Engineering",
       "Claude Code",
       "Cursor",
+      "MCP",
       "n8n",
       "Azure DevOps",
       "Playwright",
-      "Git",
-      "Transformers",
+      "Controlled Git",
     ],
   },
   {
@@ -119,18 +120,21 @@ export const expertise: ExpertiseDomain[] = [
     focus: "Event-Driven Enterprise Core",
     status: "4+ Yrs Foundation",
     detail:
-      "Building resilient REST APIs, asynchronous messaging, and SAP-integrated finance and procurement platforms backed by deterministic business rules and strict access boundaries.",
+      "Engineering resilient REST APIs, distributed event-driven services, and SAP-integrated finance and procurement platforms backed by RBAC and deterministic business rules.",
     stack: [
       "Python",
-      "FastAPI",
       "Node.js",
+      "FastAPI",
       "Express.js",
-      "Kafka",
+      "REST APIs",
+      "Apache Kafka",
       "RabbitMQ",
-      "PostgreSQL",
       "Redis",
-      "SAP",
-      "Frappe",
+      "PostgreSQL",
+      "MySQL",
+      "MongoDB",
+      "SAP Integration",
+      "RBAC",
     ],
   },
   {
@@ -139,43 +143,46 @@ export const expertise: ExpertiseDomain[] = [
     focus: "Data & Container Runtimes",
     status: "Supporting Infrastructure",
     detail:
-      "Structuring containerized services alongside relational, document, and vector data stores for reliable cloud-native enterprise deployments.",
+      "Containerizing and deploying enterprise backend and AI applications across cloud-native runtimes, relational and vector stores, and CI/CD pipelines.",
     stack: [
       "Docker",
       "Kubernetes",
       "Azure",
       "AWS",
-      "MongoDB",
-      "MariaDB",
-      "Oracle",
+      "CI/CD",
+      "Git",
+      "Linux",
+      "AI Infrastructure",
     ],
   },
   {
     id: "governance-reliability",
     title: "AI Governance & Reliability",
-    focus: "Evaluation & Responsible Control",
+    focus: "Evaluation & Cross-Cutting Controls",
     status: "Cross-Platform Initiative",
     detail:
-      "Integrating curated evaluation test cases, confidence-based routing, human-in-the-loop reviews, RBAC enforcement, audit trails, and token-aware cost monitoring across AI workflows.",
+      "Enforcing curated evaluation datasets, grounding checks, confidence-based routing, human-in-the-loop review, RBAC boundaries, auditability, observability, and token-aware cost monitoring.",
     stack: [
       "LLM Evaluation",
+      "Grounding Assessment",
+      "Confidence-Based Routing",
       "Human-in-the-Loop",
-      "Confidence Routing",
-      "Auditability",
+      "RBAC & Auditability",
       "Observability",
-      "Token Monitoring",
+      "Token & Cost Monitoring",
     ],
   },
 ];
 
 export const supportingCapabilities = {
   frontend: ["JavaScript", "React.js", "Next.js", "Redux", "Tailwind CSS"],
-  frameworks: ["LangGraph (familiarity)", "CrewAI (familiarity)"],
+  frameworks: ["LangGraph (familiarity)", "CrewAI (familiarity)", "Transformers"],
   learning: [
-    "Multimodal RAG",
-    "Persistent Agent Memory",
-    "Model Serving & Quantization",
-    "Fine-Tuning (LoRA / QLoRA / PEFT)",
+    "LLM Fine-Tuning",
+    "LoRA / QLoRA / PEFT",
+    "Model Quantization & Serving",
+    "Advanced Agent Memory",
+    "Multi-Agent Systems",
   ],
 };
 
@@ -241,13 +248,14 @@ export const roles = [
     domain: "Backend Engineering",
     period: "Jun 2022 – Jun 2023",
     summary:
-      "Built scalable backend services, enterprise REST APIs, and distributed workflows supporting finance, procurement, and internal corporate applications.",
+      "Built and enhanced enterprise backend systems supporting finance, procurement, and corporate service workflows, with a focus on reliable APIs, business process automation, and distributed application integration.",
     highlights: [
-      "Developed enterprise finance and procurement backend services and REST APIs using Node.js, Express.js, and Frappe/Python.",
-      "Integrated SAP approval workflows, deterministic business validation rules, and role-based access controls across corporate applications.",
-      "Contributed to RabbitMQ and Node.js asynchronous event-driven services powering real-time dashboards, notifications, and backend performance optimizations.",
+      "Developed enterprise REST APIs and backend services using Node.js, Express.js, and Frappe/Python supporting business-critical finance and procurement workflows.",
+      "Integrated enterprise applications with SAP approval workflows and deterministic validation rules for compliance-sensitive processing.",
+      "Implemented secure business approval workflows, role-based access controls (RBAC), and permission boundaries across internal platforms.",
+      "Contributed to RabbitMQ and Node.js event-driven applications, asynchronous processing, real-time dashboards, and backend performance optimization.",
     ],
-    skills: ["Backend Engineering", "Node.js", "Python", "REST APIs", "SAP", "RabbitMQ"],
+    skills: ["Backend Engineering", "Node.js", "Python", "REST APIs", "SAP", "RabbitMQ", "RBAC"],
   },
 ];
 
@@ -353,7 +361,7 @@ export const projects: Project[] = [
       "Enterprise conversational AI platform connecting natural-language requests to onboarded business applications through a custom plain-Python orchestrator and MCP.",
     flow: [
       "User Request",
-      "Python Agent Orchestrator",
+      "Custom Python Agent Orchestrator",
       "Authorized MCP Tools",
       "Enterprise Applications",
       "Response",
@@ -361,15 +369,15 @@ export const projects: Project[] = [
     objectiveProblem:
       "Employees navigate fragmented internal portals to look up enterprise data or execute operational actions, creating friction across business applications.",
     solutionDecisions:
-      "Built a custom orchestrator directly in plain Python with the OpenAI Python SDK — retaining explicit control over intent interpretation, tool selection, conversation context, and state without relying on LangChain, LangGraph, or CrewAI — paired with MCP API and database integrations.",
+      "Built a custom orchestrator directly in plain Python with the OpenAI Python SDK — retaining explicit control over intent interpretation, tool discovery/selection, conversation context, and state without relying on LangChain, LangGraph, or CrewAI — paired with MCP-enabled API and database integrations.",
     reliability:
-      "Enforces authentication, RBAC authorization, and strict input validation before every MCP tool invocation as enterprise applications are onboarded.",
+      "Enforces authentication, RBAC authorization, and strict input validation before any restricted enterprise tool or action is executed as applications are onboarded.",
     outcome:
       "Unified, permission-controlled conversational access and action execution across connected enterprise systems.",
     stack: [
       "Python",
       "OpenAI Python SDK",
-      "MCP",
+      "Model Context Protocol (MCP)",
       "Tool Calling",
       "REST APIs",
       "RBAC",
@@ -380,32 +388,33 @@ export const projects: Project[] = [
     index: "03",
     title: "Contract & Financial Document Intelligence",
     subtitle: "Enterprise Document AI & Permission-Aware RAG",
-    tagline: "GenAI · Role-aware RAG",
+    tagline: "GenAI · Ingestion & authorized RAG",
     status: "Enterprise Engineering",
     statusTone: "enterprise",
     summary:
       "Permission-aware document intelligence assistant helping employees interpret contracts and financial guidance strictly within authorized enterprise access scopes.",
     flow: [
       "Documents",
-      "Ingestion & Metadata",
-      "Chunk & Embed",
-      "Permission Filter",
-      "Context Cache",
-      "Grounded Answer",
+      "Metadata & Access Permissions",
+      "Chunking & Embeddings",
+      "Vector Index",
+      "Query Rephrasing",
+      "Authorized Retrieval",
+      "Grounded Response",
     ],
     objectiveProblem:
-      "Manual review of dense financial and contractual repositories is slow, while naive RAG pipelines risk exposing unauthorized records or incurring excess token overhead.",
+      "Manual review of dense financial and contractual repositories is slow, while naive RAG risks passing restricted records into LLM prompts or triggering redundant retrieval.",
     solutionDecisions:
-      "Combines document ingestion, metadata extraction and enrichment, chunking, embeddings, and vector indexing with query rephrasing and conversational context caching across retrieved chunks, vectors, and Q&A.",
+      "Separates document ingestion (metadata extraction/enrichment, role/personal sharing permissions, chunking, embeddings, and vector indexing) from query-time execution (query rephrasing, permission-constrained vector retrieval, conversational context caching, and grounded generation).",
     reliability:
-      "Enforces role-level and personal-level sharing permissions and summary/metadata scoping before restricted context reaches the LLM, using grounded prompts for hallucination mitigation.",
+      "Enforces role-level and personal-level access constraints during retrieval before restricted context ever reaches the LLM, mitigating hallucinations through grounded prompting.",
     outcome:
-      "Streamlined access to relevant contractual and financial insights with strict privacy boundaries and reduced redundant retrieval.",
+      "Controlled enterprise document access with reduced redundant processing and strict privacy boundaries.",
     stack: [
       "Python",
-      "RAG",
+      "Retrieval-Augmented Generation (RAG)",
       "Embeddings",
-      "Vector Search",
+      "Vector Indexing",
       "Metadata Filtering",
       "Query Rephrasing",
       "RBAC",
@@ -420,7 +429,7 @@ export const projects: Project[] = [
     status: "Personal Exploration",
     statusTone: "exploration",
     summary:
-      "Ongoing exploration into transforming raw video streams into structured, searchable event intelligence using computer vision and Vision Language Models.",
+      "Personal technical exploration into transforming raw video streams into structured, searchable event intelligence using Computer Vision and Vision Language Models.",
     flow: [
       "Video Input",
       "Detection",
@@ -431,23 +440,24 @@ export const projects: Project[] = [
       "Searchable Intelligence",
     ],
     objectiveProblem:
-      "Raw video feeds lack structured temporal semantics for real-time querying, while real-world streams suffer from low light, occlusion, and tight latency budgets.",
+      "Raw video feeds lack structured temporal semantics for event querying, while real-world environments introduce low light, occlusion, tracking drift, and tight latency limits.",
     solutionDecisions:
-      "Exploring conceptual and prototype architectures pairing YOLO detection, SAM 3 segmentation, Deep OC-SORT multi-object tracking, VLM temporal reasoning, Kafka event streaming, and Milvus vector retrieval (with InsightFace/ArcFace studied purely as privacy-conscious reference concepts).",
+      "Evaluating and prototyping YOLO detection, SAM 3 segmentation, Deep OC-SORT object tracking, and VLM temporal reasoning, alongside proposed Kafka event streaming and Milvus vector indexing (with InsightFace/ArcFace studied as facial embedding concepts).",
     reliability:
-      "Focuses on tracking consistency under occlusion, low-light robustness, real-time inference latency, temporal understanding, and searchable event indexing.",
+      "Addresses real-world vision challenges — low-light conditions, occlusion, tracking consistency, real-time processing latency, and searchable event indexing — with privacy-conscious boundaries.",
     outcome:
-      "Clearly scoped personal exploration and proposed portfolio architecture — not a completed enterprise production deployment.",
+      "Personal R&D exploration and proposed architecture; not an enterprise production deployment or integrated production platform.",
     stack: [
       "Python",
       "YOLO",
       "SAM 3",
       "Deep OC-SORT",
-      "VLMs",
+      "Vision Language Models (VLMs)",
       "Multimodal AI",
       "Kafka",
       "Milvus",
-      "InsightFace / ArcFace",
+      "InsightFace",
+      "ArcFace",
     ],
   },
   {
@@ -455,32 +465,31 @@ export const projects: Project[] = [
     index: "05",
     title: "LLM Evaluation, Monitoring & AI Governance",
     subtitle: "Cross-Platform AI Reliability Initiative",
-    tagline: "LLMOps · Responsible AI · Control plane",
+    tagline: "LLMOps · Cross-cutting controls",
     status: "Cross-Platform Initiative",
     statusTone: "initiative",
     summary:
-      "Cross-platform reliability, evaluation, and governance mechanisms keeping enterprise AI workflows auditable, cost-aware, and grounded under human oversight.",
+      "Cross-platform reliability, evaluation, and governance controls ensuring enterprise AI execution remains auditable, cost-aware, and grounded under human oversight.",
     flow: [
-      "Curated Evals",
-      "Grounding Checks",
-      "Confidence Routing",
-      "Human-in-the-Loop",
-      "RBAC & Audit",
-      "Cost Control",
+      "User Request",
+      "Authorized AI Execution",
+      "Response Evaluation",
+      "Confidence-Based Decision",
+      "Response or Human Review",
     ],
     objectiveProblem:
-      "Compliance-sensitive enterprise workflows cannot depend on unverified LLM outputs, opaque tool calls, or unbounded token costs.",
+      "Compliance-sensitive enterprise workflows cannot depend on unverified model outputs, unconstrained tool access, or unmonitored token consumption.",
     solutionDecisions:
-      "Established cross-platform governance patterns combining curated evaluation datasets, structured quality and grounding assessment, confidence-based routing, and deterministic business rules.",
+      "Applies cross-cutting governance controls around the execution lifecycle: curated evaluation datasets, response quality and grounding checks, confidence-based routing, and human-in-the-loop checkpoints.",
     reliability:
-      "Enforces RBAC and controlled tool access, human-in-the-loop review gates, auditability, observability traces, token usage monitoring, and cost-aware execution.",
+      "Enforces authentication, authorization, RBAC boundaries, audit logging, observability, token usage monitoring, cost-aware execution, and responsible AI guardrails across workflows.",
     outcome:
-      "Supports trustworthy, auditable enterprise AI execution without fabricating benchmark scores or external compliance certifications.",
+      "Provides trustworthy, auditable enterprise AI execution without fabricating benchmark scores or external certifications.",
     stack: [
       "LLM Evaluation",
       "AI Governance",
-      "Human-in-the-Loop",
       "Confidence Routing",
+      "Human-in-the-Loop",
       "RBAC",
       "Observability",
       "Token Monitoring",

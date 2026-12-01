@@ -28,7 +28,7 @@ const cardItem: Variants = {
 const SPECIALIZATIONS = ["GenAI", "Agents", "RAG", "MCP", "Governance", "Cloud"];
 
 const CRED_STATS: Array<{ value: string; label: string }> = [
-  { value: "4+ Years", label: "Engineering Experience" },
+  { value: "4+ Years", label: "Enterprise Engineering Experience" },
   { value: "10K+", label: "Enterprise Platform Users" },
   { value: "SDE II", label: "Current Role" },
   { value: "M.Tech", label: "BITS Pilani" },

@@ -307,7 +307,7 @@ function ProjectVisual({
   return (
     <div
       className={cn(
-        "relative aspect-[4/3] min-h-80 w-full min-w-0 overflow-hidden border-b border-border bg-bg md:aspect-auto [direction:ltr]",
+        "relative aspect-[4/3] min-h-[440px] w-full min-w-0 overflow-hidden border-b border-border bg-bg md:aspect-auto md:min-h-[470px] [direction:ltr]",
         reverse ? "md:border-b-0 md:border-l" : "md:border-b-0 md:border-r",
       )}
     >
@@ -337,137 +337,277 @@ function ProjectVisual({
 }
 
 function RagVisual({ reduce }: { reduce: boolean }) {
+  const ingestion = [
+    { step: "01", label: "Documents" },
+    { step: "02", label: "Metadata & ACL" },
+    { step: "03", label: "Chunk & Embed" },
+    { step: "04", label: "Vector Index" },
+  ];
+  const queryStages = [
+    "User Query",
+    "Query Rephrasing",
+    "Permission Constraints",
+    "Authorized Retrieval",
+  ];
+
   return (
-    <div className="absolute inset-0 grid place-items-center px-4 pt-9 sm:px-8">
-      <div className="relative w-full max-w-md">
-        <div className="grid grid-cols-3 gap-2">
-          {[
-            "Contracts",
-            "Financials",
-            "Summaries",
-            "Metadata",
-            "Role ACL",
-            "Personal ACL",
-          ].map((d, i) => (
-            <motion.div
-              key={d}
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ delay: i * 0.05, duration: 0.4 }}
-              className="rounded-md border border-border bg-panel/85 px-2.5 py-2 font-mono text-[9px] uppercase tracking-[0.14em] text-text-mute"
-            >
-              {d}
-            </motion.div>
-          ))}
+    <div className="absolute inset-0 flex flex-col justify-between px-4 pb-5 pt-14 sm:px-7 sm:pb-7 sm:pt-16">
+      {/* Top Band: Document Ingestion Pipeline */}
+      <div className="relative rounded-2xl border border-border bg-panel/80 p-3.5 sm:p-4">
+        <div className="mb-2.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em]">
+          <span className="text-text-mute">/ Document Ingestion Pipeline</span>
+          <span className="text-accent">Indexed + ACL</span>
         </div>
 
-        <div className="my-4 flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.22em] text-accent">
-          <span className="relative h-px flex-1 overflow-hidden bg-accent/35">
-            {!reduce && (
-              <motion.span
-                aria-hidden
-                animate={{ x: ["-100%", "200%"] }}
-                transition={{ duration: 2.4, repeat: Infinity, ease: "linear" }}
-                className="absolute inset-y-0 w-1/3 bg-accent"
-              />
-            )}
-          </span>
-          <span>Permission filter · Context cache</span>
-          <span className="relative h-px flex-1 overflow-hidden bg-accent/35">
-            {!reduce && (
-              <motion.span
-                aria-hidden
-                animate={{ x: ["-100%", "200%"] }}
-                transition={{
-                  duration: 2.4,
-                  delay: 1.2,
-                  repeat: Infinity,
-                  ease: "linear",
-                }}
-                className="absolute inset-y-0 w-1/3 bg-accent"
-              />
-            )}
-          </span>
+        <div className="relative grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {ingestion.map((item, i) => {
+            const isIndex = i === ingestion.length - 1;
+            return (
+              <motion.div
+                key={item.label}
+                initial={{ opacity: 0, y: 8 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ delay: i * 0.07, duration: 0.4 }}
+                className={cn(
+                  "relative rounded-lg border px-2.5 py-2",
+                  isIndex
+                    ? "border-accent/55 bg-accent/15 text-accent"
+                    : "border-border bg-bg/75 text-text-mute",
+                )}
+              >
+                <div className="font-mono text-[9px] text-accent/80">
+                  {item.step}
+                </div>
+                <div className="mt-0.5 font-mono text-[10px] leading-snug text-text">
+                  {item.label}
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ delay: 0.35, duration: 0.6 }}
-          className="rounded-xl border border-accent/40 bg-bg/85 p-4 shadow-[0_0_24px_rgba(var(--accent-rgb),0.22)]"
-        >
-          <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
-            <span className="flex items-center gap-2">
-              <Sparkles size={12} />
-              <span>Grounded generation</span>
-            </span>
-            <span className="text-[9px] text-text-dim">Query rephraser</span>
-          </div>
-          <div className="mt-2 font-display text-2xl tracking-tight">
-            Answer with context
-          </div>
-          <div className="mt-1 text-xs text-text-mute">
-            Scoped strictly to authorized enterprise documents
-          </div>
-        </motion.div>
+        {/* Moving ingestion stream rail */}
+        <div className="relative mt-3 h-1 w-full overflow-hidden rounded-full bg-border/80">
+          {!reduce && (
+            <motion.span
+              aria-hidden
+              animate={{ x: ["-40%", "140%"] }}
+              transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute inset-y-0 w-1/3 rounded-full bg-gradient-to-r from-transparent via-accent to-transparent"
+            />
+          )}
+        </div>
       </div>
+
+      {/* Middle Bridge: Vector Index -> Authorized Vector Retrieval */}
+      <div className="relative my-1 flex items-center gap-3 px-2">
+        <span className="relative h-px flex-1 overflow-hidden bg-accent/35">
+          {!reduce && (
+            <motion.span
+              aria-hidden
+              animate={{ x: ["-100%", "220%"] }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: "linear" }}
+              className="absolute inset-y-0 w-1/3 bg-accent"
+            />
+          )}
+        </span>
+        <span className="inline-flex items-center gap-2 rounded-full border border-accent/45 bg-bg/95 px-3 py-1 font-mono text-[9.5px] uppercase tracking-[0.2em] text-accent shadow-[0_0_16px_rgba(var(--accent-rgb),0.2)]">
+          {!reduce && (
+            <motion.span
+              animate={{ opacity: [0.4, 1, 0.4] }}
+              transition={{ duration: 1.8, repeat: Infinity }}
+              className="h-1.5 w-1.5 rounded-full bg-accent"
+            />
+          )}
+          Vector Index → Authorized Retrieval
+        </span>
+        <span className="relative h-px flex-1 overflow-hidden bg-accent/35">
+          {!reduce && (
+            <motion.span
+              aria-hidden
+              animate={{ x: ["-100%", "220%"] }}
+              transition={{
+                duration: 2.2,
+                delay: 1.1,
+                repeat: Infinity,
+                ease: "linear",
+              }}
+              className="absolute inset-y-0 w-1/3 bg-accent"
+            />
+          )}
+        </span>
+      </div>
+
+      {/* Bottom Band: Query-Time Pipeline & Grounded Response */}
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ delay: 0.2, duration: 0.5 }}
+        className="rounded-2xl border border-accent/45 bg-bg/90 p-3.5 shadow-[0_0_28px_rgba(var(--accent-rgb),0.18)] sm:p-4"
+      >
+        <div className="mb-2.5 flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
+          <span className="flex items-center gap-1.5">
+            <Sparkles size={12} />
+            <span>Query-Time Pipeline</span>
+          </span>
+          <span className="text-[9px] text-text-dim">Context Cache</span>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {queryStages.map((stage, i) => {
+            const isAuth = i === queryStages.length - 1;
+            return (
+              <div
+                key={stage}
+                className={cn(
+                  "rounded-lg border px-2.5 py-2 font-mono text-[10px] leading-snug",
+                  isAuth
+                    ? "border-accent/50 bg-accent/15 text-accent"
+                    : "border-border bg-panel/80 text-text-mute",
+                )}
+              >
+                {stage}
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-accent/35 bg-panel/90 px-3.5 py-2.5">
+          <div>
+            <div className="font-mono text-[9px] uppercase tracking-[0.2em] text-accent">
+              Context Assembly · LLM Generation
+            </div>
+            <div className="mt-0.5 font-display text-xl leading-none tracking-tight text-text sm:text-2xl">
+              Grounded Response
+            </div>
+          </div>
+          <span className="rounded-full border border-accent/40 bg-accent/10 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-accent">
+            RBAC Enforced Pre-LLM
+          </span>
+        </div>
+      </motion.div>
     </div>
   );
 }
 
 function LlmOpsVisual({ reduce }: { reduce: boolean }) {
-  const bars = [38, 64, 52, 78, 45, 70, 58, 82, 49, 66];
+  const bars = [38, 64, 52, 78, 45, 70, 58, 86, 49, 72, 60, 80, 54, 68];
+  const lifecycle = [
+    "User Request",
+    "Authorized Exec",
+    "Response Eval",
+    "Confidence Gate",
+  ];
+  const crossCutting = [
+    "RBAC & Authorization",
+    "Eval & Quality",
+    "Audit Logging",
+    "Observability",
+    "Token & Cost Monitor",
+    "Responsible AI",
+  ];
+
   return (
-    <div className="absolute inset-0 grid place-items-center px-4 pt-9 sm:px-8">
-      <div className="w-full max-w-md">
-        <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-text-mute">
-          <span className="flex items-center gap-2 text-accent">
+    <div className="absolute inset-0 flex flex-col justify-between px-4 pb-5 pt-14 sm:px-7 sm:pb-7 sm:pt-16">
+      {/* Top Band: Governance Signal Telemetry */}
+      <div className="rounded-2xl border border-border bg-panel/80 p-3.5 sm:p-4">
+        <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-text-mute">
+          <span className="flex items-center gap-1.5 text-accent">
             <Layers size={12} />
-            Governance signals
+            Governance Signals
           </span>
-          <span>Control plane · Illustration</span>
+          <span className="text-[9px] text-text-dim">Illustration</span>
         </div>
 
-        <div className="mt-4 grid h-16 grid-cols-10 items-end gap-1.5">
-          {bars.map((h, i) => (
-            <motion.div
-              key={i}
-              initial={{ scaleY: 0 }}
-              whileInView={{ scaleY: 1 }}
-              viewport={{ once: true, amount: 0.5 }}
-              transition={{ delay: i * 0.04, duration: 0.5, ease: "circOut" }}
-              style={{ height: `${h}%`, transformOrigin: "bottom" }}
+        <div className="mt-3 grid h-14 grid-cols-14 items-end gap-1.5">
+          {bars.map((h, i) => {
+            const isPeak = i === 7 || i === 3 || i === 11;
+            return (
+              <motion.div
+                key={i}
+                initial={{ scaleY: 0 }}
+                whileInView={{ scaleY: 1 }}
+                viewport={{ once: true, amount: 0.3 }}
+                animate={
+                  reduce || !isPeak
+                    ? undefined
+                    : { scaleY: [1, 0.72, 1] }
+                }
+                transition={
+                  !reduce && isPeak
+                    ? {
+                        duration: 2.2,
+                        delay: i * 0.2,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }
+                    : { delay: i * 0.03, duration: 0.5, ease: "circOut" }
+                }
+                style={{ height: `${h}%`, transformOrigin: "bottom" }}
+                className={cn(
+                  "rounded-sm",
+                  isPeak
+                    ? "bg-accent shadow-[0_0_12px_rgba(var(--accent-rgb),0.55)]"
+                    : "bg-panel-3",
+                )}
+              />
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Middle Band: Primary Execution Lifecycle */}
+      <div className="rounded-2xl border border-accent/45 bg-bg/90 p-3.5 shadow-[0_0_26px_rgba(var(--accent-rgb),0.15)] sm:p-4">
+        <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
+          <span>/ Execution Lifecycle</span>
+          <span className="text-[9px] text-text-dim">Response or Human Review</span>
+        </div>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {lifecycle.map((stage, idx) => (
+            <div
+              key={stage}
               className={cn(
-                "rounded-sm",
-                i === 7 || i === 3
-                  ? "bg-accent shadow-[0_0_12px_rgba(var(--accent-rgb),0.55)]"
-                  : "bg-panel-3",
-                !reduce && i === 7 && "animate-pulse",
+                "rounded-lg border px-2.5 py-2 font-mono text-[10px] leading-snug",
+                idx === lifecycle.length - 1
+                  ? "border-accent/50 bg-accent/15 text-accent"
+                  : "border-border bg-panel/80 text-text-mute",
               )}
-            />
+            >
+              {stage}
+            </div>
           ))}
         </div>
+        <div className="relative mt-2.5 h-1 w-full overflow-hidden rounded-full bg-border/80">
+          {!reduce && (
+            <motion.span
+              aria-hidden
+              animate={{ x: ["-40%", "140%"] }}
+              transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute inset-y-0 w-1/3 rounded-full bg-gradient-to-r from-transparent via-accent to-transparent"
+            />
+          )}
+        </div>
+      </div>
 
-        <div className="mt-5 grid grid-cols-3 gap-2 font-mono text-[10px] uppercase tracking-[0.18em]">
-          {[
-            { label: "Eval", value: "Test Cases" },
-            { label: "Routing", value: "Human Loop" },
-            { label: "Control", value: "RBAC + Cost" },
-          ].map((s, i) => (
+      {/* Bottom Band: Cross-Cutting Controls Across All Stages */}
+      <div className="rounded-2xl border border-border bg-panel/80 p-3.5 sm:p-4">
+        <div className="mb-2 flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.2em] text-text-dim">
+          <span>/ Cross-Cutting Controls</span>
+          <span className="text-accent">All Stages</span>
+        </div>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {crossCutting.map((ctrl, i) => (
             <motion.div
-              key={s.label}
-              initial={{ opacity: 0, y: 8 }}
+              key={ctrl}
+              initial={{ opacity: 0, y: 6 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.5 }}
-              transition={{ delay: 0.3 + i * 0.08, duration: 0.4 }}
-              className="min-w-0 rounded-md border border-border bg-panel/85 p-2.5"
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ delay: 0.1 + i * 0.04 }}
+              className="rounded-lg border border-border/80 bg-bg/75 px-2.5 py-1.5 text-center font-mono text-[9.5px] text-text-mute"
             >
-              <div className="text-[9px] text-text-mute">{s.label}</div>
-              <div className="mt-1 font-display text-lg leading-tight text-text">
-                {s.value}
-              </div>
+              {ctrl}
             </motion.div>
           ))}
         </div>
@@ -477,193 +617,342 @@ function LlmOpsVisual({ reduce }: { reduce: boolean }) {
 }
 
 function DevelopmentVisual({ reduce }: { reduce: boolean }) {
-  const stages = [
-    { label: "Requirement analysis & planning", meta: "Cursor · Claude Code", icon: Workflow },
-    { label: "Code generation via MCP & n8n", meta: "Repo standards · Azure DevOps", icon: GitBranch },
-    { label: "Playwright test & refinement", meta: "Automated feedback loop", icon: ListChecks },
+  const prepStages = [
+    { step: "01", label: "Requirements" },
+    { step: "02", label: "Repo Context" },
+    { step: "03", label: "Structured Plan" },
   ];
+
   return (
-    <div className="absolute inset-0 mx-auto flex max-w-md flex-col justify-center px-5 pt-10 sm:px-8">
-      <div className="space-y-2.5">
-        {stages.map(({ label, meta, icon: Icon }, i) => (
-          <motion.div
-            key={label}
-            initial={{ opacity: 0, x: -12 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.12 }}
-            className="relative"
-          >
-            {i < stages.length - 1 && (
-              <span className="absolute -bottom-2.5 left-5 z-0 h-2.5 w-px bg-accent/60" />
-            )}
-            <div className="relative z-10 flex items-center justify-between gap-3 rounded-xl border border-border bg-panel/90 px-3.5 py-2.5">
-              <div className="flex items-center gap-3 min-w-0">
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-accent/30 bg-accent/10 text-accent">
-                  <Icon size={14} />
-                </span>
-                <div className="min-w-0">
-                  <div className="truncate font-mono text-[11px] text-text">
-                    {label}
-                  </div>
-                  <div className="truncate font-mono text-[9px] text-text-dim">
-                    {meta}
-                  </div>
-                </div>
+    <div className="absolute inset-0 flex flex-col justify-between px-4 pb-5 pt-14 sm:px-7 sm:pb-7 sm:pt-16">
+      {/* Top Band: Context & Planning */}
+      <div className="rounded-2xl border border-border bg-panel/80 p-3.5 sm:p-4">
+        <div className="mb-2.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em]">
+          <span className="flex items-center gap-1.5 text-text-mute">
+            <Workflow size={12} className="text-accent" />
+            <span>Spec &amp; Context Engine</span>
+          </span>
+          <span className="text-accent">Cursor · Claude Code</span>
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          {prepStages.map((s, i) => (
+            <motion.div
+              key={s.label}
+              initial={{ opacity: 0, y: 6 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ delay: i * 0.08 }}
+              className="rounded-lg border border-border bg-bg/75 px-2.5 py-2"
+            >
+              <div className="font-mono text-[9px] text-accent">{s.step}</div>
+              <div className="mt-0.5 font-mono text-[10px] leading-snug text-text">
+                {s.label}
               </div>
-              <span className="font-mono text-[9px] text-accent">
-                0{i + 1}
-              </span>
-            </div>
-          </motion.div>
-        ))}
+            </motion.div>
+          ))}
+        </div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.4 }}
-        className="mt-3 flex items-center justify-between rounded-lg border border-accent/35 bg-accent/10 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.18em] text-accent"
-      >
-        <span className="flex items-center gap-2">
+      {/* Middle Band: AI Generation & Playwright Validation */}
+      <div className="rounded-2xl border border-accent/45 bg-bg/90 p-3.5 shadow-[0_0_28px_rgba(var(--accent-rgb),0.16)] sm:p-4">
+        <div className="mb-2.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
+          <span className="flex items-center gap-1.5">
+            <ListChecks size={12} />
+            <span>Generate &amp; Validate</span>
+          </span>
+          <span className="text-[9px] text-text-dim">MCP · n8n · Azure DevOps</span>
+        </div>
+        <div className="grid grid-cols-2 gap-2.5">
+          <div className="rounded-xl border border-border bg-panel/85 p-2.5">
+            <div className="font-mono text-[9px] text-accent">04 · Generate</div>
+            <div className="mt-1 font-mono text-[10.5px] text-text">
+              Standards-Aligned Code
+            </div>
+          </div>
+          <div className="rounded-xl border border-accent/45 bg-accent/10 p-2.5">
+            <div className="font-mono text-[9px] text-accent">05 · Playwright</div>
+            <div className="mt-1 font-mono text-[10.5px] text-text">
+              Automated Validation
+            </div>
+          </div>
+        </div>
+        <div className="relative mt-3 h-1 w-full overflow-hidden rounded-full bg-border/80">
+          {!reduce && (
+            <motion.span
+              aria-hidden
+              animate={{ x: ["-40%", "140%"] }}
+              transition={{ duration: 2.4, repeat: Infinity, ease: "linear" }}
+              className="absolute inset-y-0 w-1/3 rounded-full bg-gradient-to-r from-transparent via-accent to-transparent"
+            />
+          )}
+        </div>
+      </div>
+
+      {/* Bottom Band: Feedback Loop & Controlled Git */}
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        <div className="flex items-center gap-2.5 rounded-2xl border border-accent/35 bg-accent/10 px-3.5 py-3">
           <RefreshCw
-            size={11}
-            className={reduce ? undefined : "animate-spin"}
+            size={15}
+            className={cn("shrink-0 text-accent", !reduce && "animate-spin")}
             style={{ animationDuration: "6s" }}
           />
-          <span>Failure feedback → Refine → Controlled Git</span>
-        </span>
-      </motion.div>
+          <div>
+            <div className="font-mono text-[9px] uppercase tracking-[0.18em] text-accent">
+              06 · Failure Feedback
+            </div>
+            <div className="mt-0.5 font-mono text-[10px] text-text">
+              Iterative Refine Loop
+            </div>
+          </div>
+        </div>
+        <div className="flex items-center justify-between gap-2.5 rounded-2xl border border-border bg-panel/85 px-3.5 py-3">
+          <div>
+            <div className="font-mono text-[9px] uppercase tracking-[0.18em] text-text-dim">
+              07 · Controlled Git
+            </div>
+            <div className="mt-0.5 font-mono text-[10px] text-text">
+              Reviewable Changes
+            </div>
+          </div>
+          <GitBranch size={16} className="shrink-0 text-accent" />
+        </div>
+      </div>
     </div>
   );
 }
 
 function AgentVisual({ reduce }: { reduce: boolean }) {
+  const apps = [
+    { label: "Business APIs", sub: "Enterprise Workflows" },
+    { label: "Database Ops", sub: "Controlled Queries" },
+    { label: "Onboarded Apps", sub: "Unified Interface" },
+  ];
+
   return (
-    <div className="absolute inset-0 mx-auto flex max-w-md flex-col items-center justify-center px-5 pt-9 sm:px-8">
-      <div className="w-full rounded-2xl border border-accent/45 bg-panel/90 px-4 py-3 text-center shadow-[0_0_24px_rgba(var(--accent-rgb),0.15)]">
-        <div className="flex items-center justify-center gap-2 font-mono text-[9px] uppercase tracking-[0.24em] text-accent">
-          <Waypoints size={13} />
-          <span>Plain Python · OpenAI SDK</span>
+    <div className="absolute inset-0 flex flex-col justify-between px-4 pb-5 pt-14 sm:px-7 sm:pb-7 sm:pt-16">
+      {/* Top Band: User Request + Custom Python Orchestrator */}
+      <div className="rounded-2xl border border-accent/45 bg-panel/90 p-4 text-center shadow-[0_0_28px_rgba(var(--accent-rgb),0.16)]">
+        <div className="flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.2em]">
+          <span className="flex items-center gap-1.5 text-accent">
+            <Waypoints size={13} />
+            <span>Plain Python · OpenAI Python SDK</span>
+          </span>
+          <span className="rounded-full border border-accent/35 bg-accent/10 px-2 py-0.5 text-[8.5px] text-accent">
+            Direct Control
+          </span>
         </div>
-        <div className="mt-1 font-display text-2xl tracking-tight">
-          Custom Agent Orchestrator
+        <div className="mt-2.5 font-display text-2xl leading-none tracking-tight sm:text-3xl">
+          Custom Python Orchestrator
         </div>
-        <div className="mt-0.5 font-mono text-[10px] text-text-mute">
-          Intent · State · Tool selection
+        <div className="mt-2 grid grid-cols-3 gap-2 font-mono text-[9.5px] text-text-mute">
+          {["User Intent", "Context & State", "Tool Selection"].map((cap) => (
+            <div
+              key={cap}
+              className="rounded-lg border border-border/80 bg-bg/75 px-2 py-1.5"
+            >
+              {cap}
+            </div>
+          ))}
         </div>
       </div>
 
-      <div className="relative flex h-6 w-px items-center justify-center bg-accent/50">
-        {!reduce && (
-          <motion.span
-            aria-hidden
-            animate={{ y: [-10, 10] }}
-            transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
-            className="h-2 w-2 rounded-full bg-accent shadow-[0_0_8px_var(--color-accent)]"
-          />
-        )}
+      {/* Middle Bridge: Pre-Execution Authorization Gate */}
+      <div className="relative flex items-center gap-3 px-2">
+        <span className="relative h-px flex-1 overflow-hidden bg-accent/35">
+          {!reduce && (
+            <motion.span
+              aria-hidden
+              animate={{ x: ["-100%", "220%"] }}
+              transition={{ duration: 2.0, repeat: Infinity, ease: "linear" }}
+              className="absolute inset-y-0 w-1/3 bg-accent"
+            />
+          )}
+        </span>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/45 bg-bg/95 px-3 py-1 font-mono text-[9.5px] uppercase tracking-[0.18em] text-accent">
+          <ShieldCheck size={12} />
+          <span>Auth · RBAC · Authorized MCP Tools</span>
+        </span>
+        <span className="relative h-px flex-1 overflow-hidden bg-accent/35">
+          {!reduce && (
+            <motion.span
+              aria-hidden
+              animate={{ x: ["-100%", "220%"] }}
+              transition={{
+                duration: 2.0,
+                delay: 1.0,
+                repeat: Infinity,
+                ease: "linear",
+              }}
+              className="absolute inset-y-0 w-1/3 bg-accent"
+            />
+          )}
+        </span>
       </div>
 
-      <div className="flex items-center gap-1.5 rounded-full border border-accent/40 bg-bg/90 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.2em] text-accent">
-        <ShieldCheck size={11} />
-        <span>Auth · RBAC · Authorized MCP Tools</span>
-      </div>
+      {/* Bottom Band: Enterprise Applications & Response */}
+      <div className="rounded-2xl border border-border bg-bg/85 p-3.5 sm:p-4">
+        <div className="grid grid-cols-3 gap-2">
+          {apps.map((app, i) => (
+            <motion.div
+              key={app.label}
+              initial={{ opacity: 0, y: 8 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ delay: 0.1 + i * 0.08 }}
+              className="rounded-xl border border-border bg-panel/85 p-2.5 text-center"
+            >
+              <div className="flex items-center justify-center gap-1.5 font-mono text-[10px] text-text">
+                {!reduce && (
+                  <motion.span
+                    animate={{ opacity: [0.35, 1, 0.35] }}
+                    transition={{
+                      duration: 2.0,
+                      delay: i * 0.45,
+                      repeat: Infinity,
+                    }}
+                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                  />
+                )}
+                <span className="truncate">{app.label}</span>
+              </div>
+              <div className="mt-1 truncate font-mono text-[8.5px] text-text-dim">
+                {app.sub}
+              </div>
+            </motion.div>
+          ))}
+        </div>
 
-      <div className="mt-3 grid w-full grid-cols-3 gap-2">
-        {["Business APIs", "Database Ops", "Onboarded Apps"].map((label, i) => (
-          <motion.div
-            key={label}
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 + i * 0.1 }}
-            className="rounded-lg border border-border bg-panel/85 px-2 py-2.5 text-center font-mono text-[10px] text-text-mute"
-          >
-            {label}
-          </motion.div>
-        ))}
+        <div className="mt-3 flex items-center justify-between rounded-xl border border-accent/35 bg-panel/90 px-3.5 py-2.5">
+          <span className="font-mono text-[10px] text-text-mute">
+            Controlled Action Execution → Contextual Response
+          </span>
+          <span className="rounded-full border border-accent/40 bg-accent/10 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.16em] text-accent">
+            MCP Bus
+          </span>
+        </div>
       </div>
     </div>
   );
 }
 
 function VisionVisual({ reduce }: { reduce: boolean }) {
-  return (
-    <div className="absolute inset-0 mx-auto flex max-w-md flex-col justify-center px-5 pt-9 sm:px-8">
-      <div className="mb-3 flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
-        <span className="flex items-center gap-1.5">
-          <ScanLine size={13} />
-          Proposed video pipeline
-        </span>
-        <span className="text-[9px] text-text-dim">Exploration</span>
-      </div>
+  const frames = [
+    { label: "YOLO", sub: "Object Detection", boxX: ["14%", "24%", "14%"], id: "OBJ" },
+    { label: "SAM 3", sub: "Segmentation", boxX: ["36%", "44%", "36%"], id: "SEG" },
+    { label: "Deep OC-SORT", sub: "Multi-Object Track", boxX: ["52%", "64%", "52%"], id: "TRK" },
+  ];
 
-      <div className="grid grid-cols-3 gap-2">
-        {[
-          { label: "YOLO · SAM 3", sub: "Detect & Segment", boxLeft: "18%" },
-          { label: "Deep OC-SORT", sub: "Track Objects", boxLeft: "42%" },
-          { label: "VLM · Milvus", sub: "Events & Search", boxLeft: "56%" },
-        ].map((step, i) => (
-          <motion.div
-            key={step.label}
-            initial={{ opacity: 0, y: 8 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.14 }}
-            className="overflow-hidden rounded-lg border border-border bg-panel/85"
-          >
-            <div aria-hidden className="relative h-14 border-b border-border bg-grid">
-              <motion.span
-                animate={
-                  reduce
-                    ? undefined
-                    : { opacity: [0.65, 1, 0.65], scale: [0.96, 1.04, 0.96] }
-                }
-                transition={{
-                  duration: 2.4,
-                  delay: i * 0.4,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className="absolute top-3.5 h-6 w-6 border border-accent bg-accent/15"
-                style={{ left: step.boxLeft }}
-              />
-              {!reduce && (
+  return (
+    <div className="absolute inset-0 flex flex-col justify-between px-4 pb-5 pt-14 sm:px-7 sm:pb-7 sm:pt-16">
+      {/* Top Band: Real-Time Frame Perception HUD */}
+      <div className="rounded-2xl border border-border bg-panel/80 p-3.5 sm:p-4">
+        <div className="mb-2.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em]">
+          <span className="flex items-center gap-1.5 text-accent">
+            <ScanLine size={12} />
+            <span>Video Perception Pipeline</span>
+          </span>
+          <span className="text-[9px] text-text-dim">Personal Exploration</span>
+        </div>
+
+        <div className="grid grid-cols-3 gap-2">
+          {frames.map((step, i) => (
+            <motion.div
+              key={step.label}
+              initial={{ opacity: 0, y: 8 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ delay: i * 0.1 }}
+              className="overflow-hidden rounded-xl border border-border bg-bg/85"
+            >
+              <div aria-hidden className="relative h-20 border-b border-border bg-grid">
+                <span className="absolute left-1.5 top-1.5 font-mono text-[7.5px] text-accent/80">
+                  {step.id}
+                </span>
                 <motion.span
-                  animate={{ y: [0, 50, 0] }}
+                  animate={
+                    reduce
+                      ? undefined
+                      : {
+                          left: step.boxX,
+                          opacity: [0.7, 1, 0.7],
+                        }
+                  }
                   transition={{
                     duration: 3.2,
                     delay: i * 0.3,
                     repeat: Infinity,
-                    ease: "linear",
+                    ease: "easeInOut",
                   }}
-                  className="absolute inset-x-0 top-0 h-px bg-accent/60"
+                  style={{ left: step.boxX[0] }}
+                  className="absolute top-6 h-8 w-8 border border-accent bg-accent/15 shadow-[0_0_12px_rgba(var(--accent-rgb),0.25)]"
                 />
-              )}
-            </div>
-            <div className="px-1.5 py-2 text-center">
-              <div className="truncate font-mono text-[9px] text-text">
-                {step.label}
+                {!reduce && (
+                  <motion.span
+                    animate={{ y: [0, 74, 0] }}
+                    transition={{
+                      duration: 3.0,
+                      delay: i * 0.4,
+                      repeat: Infinity,
+                      ease: "linear",
+                    }}
+                    className="absolute inset-x-0 top-0 h-px bg-accent/70"
+                  />
+                )}
               </div>
-              <div className="truncate font-mono text-[8px] text-text-dim">
-                {step.sub}
+              <div className="px-2 py-2 text-center">
+                <div className="truncate font-mono text-[10px] text-text">
+                  {step.label}
+                </div>
+                <div className="truncate font-mono text-[8.5px] text-text-dim">
+                  {step.sub}
+                </div>
               </div>
-            </div>
-          </motion.div>
-        ))}
+            </motion.div>
+          ))}
+        </div>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-text-dim">
-        {["Low Light", "Occlusion", "Latency", "Kafka · Searchable Events"].map((tag) => (
+      {/* Middle Bridge: Temporal Context & Real-World Challenges */}
+      <div className="flex flex-wrap items-center justify-center gap-1.5 px-1">
+        {[
+          "Temporal Context",
+          "Low Light",
+          "Occlusion",
+          "Latency",
+          "InsightFace / ArcFace (Study)",
+        ].map((tag) => (
           <span
             key={tag}
-            className="rounded border border-border/80 bg-panel/70 px-2 py-0.5"
+            className="rounded-full border border-border bg-panel/85 px-2.5 py-1 font-mono text-[8.5px] uppercase tracking-[0.14em] text-text-mute"
           >
             {tag}
           </span>
         ))}
+      </div>
+
+      {/* Bottom Band: VLM Reasoning & Proposed Event Indexing */}
+      <div className="rounded-2xl border border-accent/40 bg-bg/90 p-3.5 shadow-[0_0_24px_rgba(var(--accent-rgb),0.15)] sm:p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-accent">
+              VLM Reasoning → Structured Events
+            </div>
+            <div className="mt-1 font-display text-xl leading-none tracking-tight sm:text-2xl">
+              Searchable Intelligence
+            </div>
+          </div>
+          <span className="rounded-full border border-dashed border-border bg-panel px-2.5 py-1 font-mono text-[8.5px] uppercase tracking-[0.16em] text-text-mute">
+            Proposed · Not Deployed
+          </span>
+        </div>
+        <div className="mt-2.5 grid grid-cols-2 gap-2 font-mono text-[9.5px] text-text-mute">
+          <div className="rounded-lg border border-border/80 bg-panel/80 px-2.5 py-1.5">
+            Kafka · Proposed Event Stream
+          </div>
+          <div className="rounded-lg border border-border/80 bg-panel/80 px-2.5 py-1.5">
+            Milvus · Proposed Vector Index
+          </div>
+        </div>
       </div>
     </div>
   );

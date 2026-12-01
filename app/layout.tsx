@@ -12,9 +12,9 @@ import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
 
 const portfolioUrl = "https://portfoliovercel-ebon.vercel.app";
-const title = `${profile.name} — ${profile.title}`;
+const title = `${profile.name} | ${profile.title}`;
 const description =
-  "Jayesh Koli — Enterprise AI & GenAI Engineer with 4+ years at Jio Platforms Limited and an M.Tech in Software Systems from BITS Pilani. Building custom Python agents, MCP integrations, role-aware RAG, AI automation, and governed enterprise systems.";
+  "Enterprise AI & GenAI Engineer at Jio Platforms with 4+ years of engineering experience across Agentic AI, LLM systems, MCP, RAG, intelligent automation and distributed backend systems. M.Tech in Software Systems from BITS Pilani.";
 
 const activeTheme = getActiveTheme();
 
